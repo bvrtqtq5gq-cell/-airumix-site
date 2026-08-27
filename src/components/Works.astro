@@ -2,7 +2,6 @@
 import WorkCard from "./WorkCard.astro";
 import { works } from "../data/works";
 
-// 見出しの「六点」と対で動かすこと
 const TOP_COUNT = 6;
 const top = works.slice(0, TOP_COUNT);
 ---
@@ -10,7 +9,6 @@ const top = works.slice(0, TOP_COUNT);
 <section class="wrap block" id="works">
   <div class="sec-head" data-reveal>
     <h2><small>Selected Works</small>担当作品</h2>
-    <p class="jlabel">近作より六点</p>
   </div>
 
   <div class="grid">
