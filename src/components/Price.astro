@@ -10,28 +10,28 @@
   <div class="price-grid" data-reveal>
     <div class="price-col">
       <h3>歌みた Mix</h3>
-      <div class="line"><span>フルコーラス</span><b>15,000〜20,000</b></div>
-      <div class="line"><span>ワンコーラス</span><b>7,000〜10,000</b></div>
-      <div class="line"><span>Shorts</span><b>5,000</b></div>
+      <div class="line"><span>フルコーラス</span><b>15,000〜20,000<i>円</i></b></div>
+      <div class="line"><span>ワンコーラス</span><b>7,000〜10,000<i>円</i></b></div>
+      <div class="line"><span>Shorts</span><b>5,000<i>円</i></b></div>
       <p class="jlabel opt">オプション</p>
-      <div class="line"><span>納期 2週間以内</span><b>+2,000</b></div>
-      <div class="line"><span>納期 1週間以内</span><b>+5,000</b></div>
-      <div class="line"><span>納期 3日以内</span><b>+8,000</b></div>
-      <div class="line"><span>コラボ</span><b>+5,000 / 人</b></div>
-      <div class="line"><span>ガイドメロ作成</span><b>+4,000</b></div>
+      <div class="line"><span>納期 2週間以内</span><b>+2,000<i>円</i></b></div>
+      <div class="line"><span>納期 1週間以内</span><b>+5,000<i>円</i></b></div>
+      <div class="line"><span>納期 3日以内</span><b>+8,000<i>円</i></b></div>
+      <div class="line"><span>コラボ</span><b>+5,000<i>円 / 人</i></b></div>
+      <div class="line"><span>ガイドメロ作成</span><b>+4,000<i>円</i></b></div>
     </div>
 
     <div class="price-col">
       <h3>パラ Mix</h3>
       {/* 単価が1本になったので、見出しの繰り返しになる行ラベルは置かない */}
-      <div class="line solo"><b>25,000〜50,000</b></div>
+      <div class="line solo"><b>25,000〜50,000<i>円</i></b></div>
       <p class="jlabel opt">オプション</p>
-      <div class="line"><span>Vocal Edit</span><b>+6,000</b></div>
+      <div class="line"><span>Vocal Edit</span><b>+6,000<i>円</i></b></div>
     </div>
 
     <div class="price-col">
       <h3>Recording</h3>
-      <div class="line"><span>1時間</span><b>5,000</b></div>
+      <div class="line"><span>1時間</span><b>5,000<i>円</i></b></div>
       <p class="note">別途スタジオ料金がかかります。</p>
     </div>
   </div>
@@ -99,6 +99,16 @@
     letter-spacing: 0.06em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* 単位。数字を主役に保つため一段落とす。
+     CSS の content ではなく実テキストにして、コピーできる状態を保つ。 */
+  .line b i {
+    font-style: normal;
+    font-size: 0.78em;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-left: 0.18em;
   }
 
   .opt {
