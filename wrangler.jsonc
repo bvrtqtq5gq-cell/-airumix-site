@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "airumix-site",
+  "compatibility_date": "2026-08-27",
+
+  // 静的出力のみ。SSR しないので main（Worker スクリプト）は置かない。
+  "assets": {
+    "directory": "./dist",
+
+    // 存在しないパスは dist/404.html を返す（src/pages/404.astro が生成）。
+    // "none" だとプレーンな 404、"single-page-application" は index.html を
+    // 返してしまい、静的マルチページでは誤り。
+    "not_found_handling": "404-page"
+  }
+}
