@@ -8,7 +8,7 @@
  * 作品データは各 .slide の data-* から読む。works.ts をクライアントへ送らない。
  */
 
-const SPAN = 3600; // 1枚あたりの表示時間(ms)
+const SPAN = 2800; // 1枚あたりの表示時間(ms)
 const FADE = 200; // 曲名の入れ替え
 
 type Parts = {
