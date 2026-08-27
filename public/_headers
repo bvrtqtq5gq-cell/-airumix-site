@@ -1,0 +1,5 @@
+# Cloudflare Pages が読むヘッダー定義。dist/ 直下に配置される。
+# /_astro/ 以下はファイル名にハッシュが入るので、内容が変わればパスも変わる。
+# 恒久キャッシュにして安全なのはこの範囲だけ。
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
