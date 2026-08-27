@@ -33,11 +33,15 @@
       <h3>Recording</h3>
       <div class="line"><span>1時間</span><b>5,000</b></div>
       <p class="note">別途スタジオ料金がかかります。</p>
-      <p class="jlabel opt">お支払い</p>
-      <p class="note tight">
-        銀行振込／ことら送金／クレジットカード（VISA・Mastercard・JCB）<br />
-        即日納品もご相談ください。
-      </p>
+    </div>
+  </div>
+
+  {/* お支払いは全プラン共通。列の中に置くと Recording だけの条件に見える */}
+  <div class="pay" data-reveal>
+    <p class="jlabel">お支払い</p>
+    <div class="pay-body">
+      <p class="note">銀行振込／ことら送金／クレジットカード（VISA・Mastercard・JCB）</p>
+      <p class="note">即日納品もご相談ください。</p>
     </div>
   </div>
 </section>
@@ -104,7 +108,30 @@
     letter-spacing: 0.03em;
   }
 
-  .note.tight {
-    margin-top: 4px;
+  /* 3列の外側。1本のルールで全列を受け止める形にして、
+     どのプランにも掛かることを見た目で示す。 */
+  .pay {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 8px 40px;
+    align-items: start;
+    margin-top: clamp(52px, 7vw, 88px);
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pay-body .note {
+    margin-top: 0;
+  }
+
+  .pay-body .note + .note {
+    margin-top: 6px;
+  }
+
+  @media (max-width: 860px) {
+    .pay {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 </style>
