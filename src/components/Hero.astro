@@ -103,7 +103,9 @@ const total = String(heroWorks.length).padStart(2, "0");
 <style>
   .hero {
     padding-top: calc(var(--header-h) + clamp(36px, 6vw, 76px));
-    padding-bottom: clamp(56px, 8vw, 110px);
+    /* 次の Works は .block で十分な余白を持っているので、ここは詰める。
+       元の値だと lede の下だけ他のセクション間より 60px ほど広かった。 */
+    padding-bottom: clamp(4px, 1.5vw, 20px);
   }
 
   .hero-head {
