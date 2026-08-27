@@ -10,16 +10,24 @@ type Props = {
   role?: string;
   /** videoId が無いときに使う暫定画像 */
   fallbackImage?: string;
-  /** Works グリッドの通し番号（01, 02, …）。渡さなければ非表示 */
-  index?: number;
   /** ヒーローなど、遅延させたくない箇所で true */
   eager?: boolean;
 };
 
-const { videoId, title, mode, artist, role, fallbackImage, index, eager = false } = Astro.props;
+const { videoId, title, mode, artist, role, fallbackImage, eager = false } = Astro.props;
 
 const playable = videoId !== "";
 const src = playable ? maxres(videoId) : (fallbackImage ?? "");
+
+// WCAG 2.5.3「Label in Name」: 見えているラベル文字列がアクセシブル名に
+// 含まれていないと、音声コントロールで「Play」と言っても押せなくなる。
+// inline は "Play" が見えているので名前に含める。
+// lightbox は可視テキストを一切持たない（Works の通し番号はボタンの外）。
+const label = mode === "inline" ? `Play ${title}` : `${title}を再生`;
+
+// 再生できる場合はボタン側が作品名を持つので、サムネは装飾（alt=""）。
+// alt を残すと可視テキスト扱いになり、名前と二重に読み上げられる。
+// 再生できない場合はボタンにならないため、alt が唯一の情報になる。
 
 // 再生できるものだけがクリック対象。それ以外はただの div。
 const Tag = playable ? "button" : "div";
@@ -31,17 +39,16 @@ const interactive = playable
       "data-title": title,
       "data-artist": artist,
       "data-role": role,
-      "aria-label": `${title}を再生`,
+      "aria-label": label,
     } as const)
   : {};
 ---
 
 <Tag class="stage" {...interactive}>
-  {index !== undefined && <span class="card-idx">{String(index).padStart(2, "0")}</span>}
   <img
     src={src}
     data-fb={playable ? hqres(videoId) : undefined}
-    alt={title}
+    alt={playable ? "" : title}
     loading={eager ? "eager" : "lazy"}
     fetchpriority={eager ? "high" : undefined}
   />
@@ -134,18 +141,6 @@ const interactive = playable
     border-left: 9px solid #fff;
     border-block: 5.5px solid transparent;
     margin-left: 2px;
-  }
-
-  .card-idx {
-    position: absolute;
-    top: 10px;
-    left: 12px;
-    z-index: 2;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: #fff;
-    mix-blend-mode: difference;
   }
 
   .stage:hover .pbtn i {

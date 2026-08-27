@@ -7,7 +7,9 @@
 :root {
   --paper: #ffffff;
   --ink: #101013;
-  --ash: #71717a;
+  /* 確定版は #71717A だが、--quiet 上で 4.44:1 と AA を割るため 1 段暗くした。
+     #6F6F78 で quiet 4.57:1 / paper 4.98:1。見た目の差は実質なし。 */
+  --ash: #6f6f78;
   --rule: #e6e6ea;
   --quiet: #f5f5f7;
   --clip: #ff3b14;
