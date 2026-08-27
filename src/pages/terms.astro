@@ -1,0 +1,72 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+
+const EMAIL = "my@airumix.com";
+
+type Row = { label: string; value: string; mail?: boolean };
+
+// 現行 WordPress /特定商取引法に基づく表記/ の表を順序どおり移植
+const rows: Row[] = [
+  { label: "販売事業者、代表者名", value: "開示請求があった際、遅滞なく開示します。" },
+  { label: "所在地", value: "開示請求があった際、遅滞なく開示します。" },
+  { label: "メールアドレス", value: EMAIL, mail: true },
+  { label: "商品価格", value: "サイト内各料金をご参照ください。" },
+  { label: "商品以外の必要代金", value: "振込手数料（発生する場合）\n交通費（発生する場合）" },
+  { label: "利用料金の支払い時期", value: "納品前にお支払い頂きます。" },
+  { label: "納期", value: "即日〜1週間、お支払前に要相談" },
+  { label: "お支払い方法", value: "銀行振込" },
+  { label: "お支払い時期", value: "支払時期：請求日から1週間以内にお支払いください。" },
+  { label: "返品・交換・キャンセル等", value: "ご入金後のキャンセルは不可となります。" },
+  { label: "配送料", value: "データ納品のため、配送料は発生いたしません。" },
+  {
+    label: "免責事項",
+    value:
+      "納品致しましたデータの使用にあたって生じる、PCやその他再生機器の故障・不具合に関しましては、当方は一切の責任を負いかねます。",
+  },
+  {
+    label: "不良品・破損時のご対応",
+    value:
+      "納品データがダウンロード出来ない、正しく再生出来ない等の問題が生じた場合、速やかに正常なデータを再納品させて頂きます。",
+  },
+];
+---
+
+<DocLayout
+  title="特定商取引法に基づく表記 — AiruMix"
+  heading="特定商取引法に基づく表記"
+  description="AiruMix の特定商取引法に基づく表記です。"
+>
+  <dl>
+    {
+      rows.map(({ label, value, mail }) => (
+        <div class="drow">
+          <dt>{label}</dt>
+          <dd>
+            {mail ? (
+              <a class="mail" href={`mailto:${value}`}>
+                {value}
+              </a>
+            ) : (
+              value.split("\n").map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</DocLayout>
+
+<style>
+  .mail {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mail:hover {
+    border-color: var(--ink);
+  }
+</style>

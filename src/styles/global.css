@@ -101,6 +101,7 @@ button {
   border-bottom: 1px solid var(--rule);
 }
 
+.sec-head h1,
 .sec-head h2 {
   font-family: var(--sans);
   font-weight: 600;

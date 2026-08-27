@@ -1,0 +1,126 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+type Props = {
+  title: string;
+  heading: string;
+  description?: string;
+};
+
+const { title, heading, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+
+  <main class="wrap block doc" id="top">
+    <div class="sec-head">
+      <h1>{heading}</h1>
+      <p class="eyebrow">AiruMix</p>
+    </div>
+    <slot />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .doc {
+    max-width: 860px;
+  }
+
+  /* slot で流し込まれる本文はページ側のスコープになるため :global で当てる */
+  .doc :global(h2) {
+    font-family: var(--jp);
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: clamp(40px, 5vw, 60px) 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .doc :global(h2:first-of-type) {
+    margin-top: 0;
+  }
+
+  .doc :global(ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .doc :global(li) {
+    position: relative;
+    padding-left: 18px;
+    padding-block: 6px;
+    font-size: 14.5px;
+    line-height: 1.95;
+  }
+
+  .doc :global(li)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 6px;
+    height: 1.5px;
+    background: var(--clip);
+  }
+
+  .doc :global(p) {
+    font-size: 14.5px;
+    line-height: 1.95;
+    margin: 12px 0 0;
+  }
+
+  .doc :global(.aside) {
+    color: var(--ash);
+    font-size: 13px;
+  }
+
+  /* 特商法の表。Credits の 2 カラム定義リストと同じ顔にする */
+  .doc :global(dl) {
+    margin: 0;
+  }
+
+  .doc :global(.drow) {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 8px 32px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .doc :global(.drow:first-child) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .doc :global(.drow dt) {
+    font-size: 13px;
+    color: var(--ash);
+    padding-top: 2px;
+  }
+
+  .doc :global(.drow dd) {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+
+  @media (max-width: 640px) {
+    .doc :global(.drow) {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-block: 14px;
+    }
+    .doc :global(.drow dt) {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding-top: 0;
+    }
+  }
+</style>
