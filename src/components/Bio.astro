@@ -1,11 +1,10 @@
 ---
-import { Image } from "astro:assets";
-import icon from "../assets/icon.png";
+import Mark from "../assets/icon.svg";
 ---
 
 <div class="bio" data-reveal>
   <div class="bio-id">
-    <Image class="bio-mark" src={icon} alt="" width={132} densities={[1, 2]} />
+    <Mark class="bio-mark" aria-hidden="true" />
     <p class="bio-name">アイル<span>Airu</span></p>
   </div>
 
@@ -50,6 +49,7 @@ import icon from "../assets/icon.png";
   .bio-id :global(.bio-mark) {
     width: clamp(86px, 9vw, 132px);
     height: auto;
+    display: block;
     opacity: 0.9;
   }
 

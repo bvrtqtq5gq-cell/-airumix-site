@@ -25,6 +25,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     {/* TODO: 本番では日本語サブセット化した woff2 をセルフホストし、この3行を外す */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
