@@ -1,0 +1,65 @@
+---
+import PlayerStage from "./PlayerStage.astro";
+import { ytid } from "../lib/youtube";
+import type { Work } from "../data/types";
+
+type Props = {
+  work: Work;
+  index: number;
+};
+
+const { work, index } = Astro.props;
+const videoId = ytid(work.youtubeUrl);
+---
+
+<div class="card">
+  <PlayerStage
+    videoId={videoId}
+    title={work.title}
+    artist={work.artist}
+    role={work.role}
+    fallbackImage={work.tmpImage}
+    index={index}
+    mode="lightbox"
+  />
+  <div class="card-body">
+    <p class="card-title">{work.title}</p>
+    <p class="card-sub">{work.artist}</p>
+    <span class="card-role">{work.role}</span>
+  </div>
+</div>
+
+<style>
+  .card {
+    text-align: left;
+    width: 100%;
+  }
+
+  .card-body {
+    padding-top: 12px;
+  }
+
+  .card-title {
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .card-sub {
+    margin: 3px 0 0;
+    color: var(--ash);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .card-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 6px;
+    display: block;
+  }
+</style>

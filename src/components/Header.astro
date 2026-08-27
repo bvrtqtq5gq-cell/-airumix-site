@@ -1,0 +1,70 @@
+---
+---
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="logo" href="#top">AiruMix</a>
+    <nav class="nav">
+      <a href="#works">Works</a>
+      <a class="hide-sm" href="#credits">Credits</a>
+      <a href="#price">Price</a>
+      <a class="go" href="#contact">依頼する</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .masthead-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+
+  .nav {
+    display: flex;
+    gap: clamp(14px, 2.4vw, 30px);
+    align-items: center;
+  }
+
+  .nav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+    transition: color 0.18s;
+  }
+
+  .nav a:hover {
+    color: var(--ink);
+  }
+
+  .nav .go {
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--clip);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .nav .hide-sm {
+      display: none;
+    }
+  }
+</style>

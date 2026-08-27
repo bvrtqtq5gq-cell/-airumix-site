@@ -1,0 +1,111 @@
+---
+import { credits } from "../data/credits";
+import { clients } from "../data/clients";
+---
+
+<section class="credits" id="credits">
+  <div class="wrap block">
+    <div class="sec-head">
+      <h2>Credits</h2>
+      <p class="eyebrow">Recording / Mix / Mastering</p>
+    </div>
+
+    <dl>
+      {
+        credits.map(({ group, members }) => (
+          <div class="crow">
+            <dt>{group}</dt>
+            <dd>
+              {members.map((name, i) => (
+                <>
+                  {i > 0 && <span class="sep">/</span>}
+                  {name}
+                </>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="eyebrow clients-label">主要取引先</p>
+    <div class="clients">
+      {clients.map((c) => <span>{c}</span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .credits {
+    background: var(--quiet);
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  .crow {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 8px 32px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .crow:last-child {
+    border-bottom: 0;
+  }
+
+  .crow dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ash);
+    padding-top: 5px;
+  }
+
+  .crow dd {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+
+  .sep {
+    color: #cfcfd6;
+    padding-inline: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .crow {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-block: 14px;
+    }
+    .crow dt {
+      padding-top: 0;
+    }
+  }
+
+  .clients-label {
+    margin-top: 56px;
+  }
+
+  .clients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    margin-top: clamp(36px, 5vw, 60px);
+    font-size: 14.5px;
+  }
+
+  .clients span {
+    padding-right: 14px;
+    margin-right: 14px;
+    border-right: 1px solid #dddde3;
+  }
+
+  .clients span:last-child {
+    border-right: 0;
+  }
+</style>

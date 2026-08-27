@@ -1,0 +1,111 @@
+---
+/**
+ * ページに 1 つだけ置くこと。カード側はモーダルを持たず、
+ * data-video-id / data-title / data-artist / data-role を渡すだけ。
+ */
+---
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="動画プレイヤー">
+  <button class="lb-close" id="lb-close">Close ✕</button>
+  <div class="lb-inner">
+    <div class="lb-stage" id="lb-stage"></div>
+    <div class="lb-meta">
+      <div>
+        <h3 id="lb-title"></h3>
+        <p id="lb-artist"></p>
+      </div>
+      <span class="role" id="lb-role"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/player";
+</script>
+
+<style>
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px);
+    padding: var(--gutter);
+    overflow-y: auto;
+  }
+
+  .lb.open {
+    display: grid;
+    place-items: center;
+  }
+
+  .lb-inner {
+    width: min(1180px, 100%);
+  }
+
+  .lb-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* iframe はスクリプトが差し込むのでスコープ外扱いになる */
+  .lb-stage :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .lb-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+  }
+
+  .lb-meta h3 {
+    margin: 0;
+    font-size: clamp(18px, 2.4vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .lb-meta p {
+    margin: 4px 0 0;
+    color: var(--ash);
+    font-size: 13.5px;
+  }
+
+  .lb-meta .role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  .lb-close {
+    position: fixed;
+    top: 18px;
+    right: calc(var(--gutter) - 4px);
+    z-index: 81;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px 4px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .lb-close:hover {
+    color: var(--clip);
+    border-color: var(--clip);
+  }
+</style>

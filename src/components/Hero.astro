@@ -1,0 +1,95 @@
+---
+import PlayerStage from "./PlayerStage.astro";
+import { works } from "../data/works";
+import { ytid } from "../lib/youtube";
+
+// 最新作 = works の先頭。ヒーロー用に動画IDを別途持たない。
+const latest = works[0];
+const videoId = ytid(latest.youtubeUrl);
+---
+
+<section class="wrap hero">
+  <div class="hero-top">
+    <p class="eyebrow">Recording / Mix / Mastering — Tokyo</p>
+    {latest.releasedAt && <p class="eyebrow">Latest work — {latest.releasedAt}</p>}
+  </div>
+
+  <PlayerStage
+    videoId={videoId}
+    title={latest.title}
+    artist={latest.artist}
+    role={latest.role}
+    fallbackImage={latest.tmpImage}
+    mode="inline"
+    eager
+  />
+
+  <div class="hero-meta">
+    <div>
+      <h1 class="hero-title">{latest.title}</h1>
+      <p class="hero-artist">{latest.artist}</p>
+    </div>
+    <p class="hero-role">{latest.role}</p>
+  </div>
+
+  <p class="lede">
+    歌ってみたの Mix から、ライブの本番オペレート、レコーディングまで。
+    VTuber・ネットシーンのアーティストを中心に、声の質感をそのまま届けることを軸に制作しています。
+  </p>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(40px, 7vw, 84px);
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(24px, 4vw, 44px);
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 24px;
+    align-items: end;
+    margin-top: 22px;
+  }
+
+  .hero-title {
+    font-family: var(--jp);
+    font-weight: 700;
+    font-size: clamp(30px, 5.6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+
+  .hero-artist {
+    margin: 6px 0 0;
+    color: var(--ash);
+    font-size: 14px;
+  }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+    white-space: nowrap;
+  }
+
+  .lede {
+    max-width: 34em;
+    margin: clamp(28px, 4vw, 44px) 0 0;
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 2.05;
+    color: #2a2a31;
+  }
+</style>
