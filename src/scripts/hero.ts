@@ -50,7 +50,19 @@ function init({ stage, rail, track, hit, toggle, count }: Parts): void {
     });
   }
 
+  /** 再生をやめてサムネイルの状態に戻す */
+  function stopPlayback(): void {
+    if (!stage.classList.contains("playing")) return;
+    for (const frame of stage.querySelectorAll("iframe")) frame.remove();
+    stage.classList.remove("playing");
+  }
+
   function show(i: number): void {
+    // 再生中に手動で切り替えたとき、iframe が上に残っていると
+    // スライドだけ替わって画面は動かず、ボタンが効かないように見える。
+    // 自動送りは playing 中は止まっているので、ここに来るのは手動操作だけ。
+    stopPlayback();
+
     cur = i;
     elapsed = 0;
 
