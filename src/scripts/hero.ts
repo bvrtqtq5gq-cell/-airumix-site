@@ -16,11 +16,9 @@ type Parts = {
   rail: HTMLElement;
   track: HTMLElement;
   hit: HTMLButtonElement;
-  toggle: HTMLElement;
-  count: HTMLElement;
 };
 
-function init({ stage, rail, track, hit, toggle, count }: Parts): void {
+function init({ stage, rail, track, hit }: Parts): void {
   const slides = [...stage.querySelectorAll<HTMLElement>(".slide")];
   const dots = [...rail.querySelectorAll<HTMLButtonElement>(".dot")];
   const bars = dots.map((d) => d.querySelector("i")).filter((i): i is HTMLElement => i !== null);
@@ -29,11 +27,12 @@ function init({ stage, rail, track, hit, toggle, count }: Parts): void {
   const tRole = document.getElementById("t-role");
 
   const total = slides.length;
-  const totalLabel = String(total).padStart(2, "0");
+
+  // 動きを減らす設定では自動送りを回さない。閲覧はインジケーターから。
+  const autoAdvance = !matchMedia("(prefers-reduced-motion:reduce)").matches;
 
   let cur = 0;
   let elapsed = 0;
-  let userPaused = false;
   let fadeTimer: number | undefined;
 
   /** 遅延させたスライドの src を、必要になった分だけ差し込む */
@@ -83,7 +82,6 @@ function init({ stage, rail, track, hit, toggle, count }: Parts): void {
       if (tTitle) tTitle.textContent = title;
       if (tWho) tWho.textContent = slide.dataset.artist ?? "";
       if (tRole) tRole.textContent = slide.dataset.role ?? "";
-      count.textContent = `${String(i + 1).padStart(2, "0")} / ${totalLabel}`;
       track.classList.remove("fade");
     }, FADE);
 
@@ -95,13 +93,12 @@ function init({ stage, rail, track, hit, toggle, count }: Parts): void {
   }
 
   /* 停止条件。ホバーでは止めない（マウスが乗っていても送り続ける）。
-     一時停止ボタン自身にフォーカスが乗っている間も止めない。止めてしまうと
-     「再生」を押しても動き出さず、ボタンが壊れて見える。 */
+     キーボードでインジケーターやステージに触れている間は止める。 */
   const focusZone: Element[] = [hit, ...dots];
 
   function paused(): boolean {
     return (
-      userPaused ||
+      !autoAdvance ||
       document.hidden ||
       stage.classList.contains("playing") ||
       document.getElementById("lb")?.classList.contains("open") === true ||
@@ -121,18 +118,6 @@ function init({ stage, rail, track, hit, toggle, count }: Parts): void {
     }
     requestAnimationFrame(tick);
   }
-
-  function setPaused(next: boolean): void {
-    userPaused = next;
-    if (next) toggle.setAttribute("data-paused", "");
-    else toggle.removeAttribute("data-paused");
-    toggle.setAttribute("aria-label", next ? "スライドショーを再生" : "スライドショーを一時停止");
-  }
-
-  toggle.addEventListener("click", () => setPaused(!userPaused));
-
-  // 動きを減らす設定では自動送りを止めて出す。再生は本人の意思で選べる。
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) setPaused(true);
 
   rail.addEventListener("click", (e) => {
     const dot = (e.target as Element | null)?.closest<HTMLElement>(".dot");
@@ -165,9 +150,7 @@ const stage = document.getElementById("stage");
 const rail = document.getElementById("rail");
 const track = document.getElementById("track");
 const hit = document.getElementById("stage-hit");
-const toggle = document.getElementById("hero-toggle");
-const count = document.getElementById("hero-count");
 
-if (stage && rail && track && hit instanceof HTMLButtonElement && toggle && count) {
-  init({ stage, rail, track, hit, toggle, count });
+if (stage && rail && track && hit instanceof HTMLButtonElement) {
+  init({ stage, rail, track, hit });
 }

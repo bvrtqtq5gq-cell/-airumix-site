@@ -6,7 +6,6 @@ import { ytid } from "../lib/youtube";
 
 const first = heroWorks[0];
 const firstId = ytid(first.youtubeUrl);
-const total = String(heroWorks.length).padStart(2, "0");
 ---
 
 <section class="wrap hero" id="hero">
@@ -80,16 +79,6 @@ const total = String(heroWorks.length).padStart(2, "0");
         </button>
       ))
     }
-    <span class="count" id="hero-count">01 / {total}</span>
-    <button type="button" class="toggle" id="hero-toggle" aria-label="スライドショーを一時停止">
-      <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <rect x="2" y="1.5" width="2.5" height="9" fill="currentColor"></rect>
-        <rect x="7.5" y="1.5" width="2.5" height="9" fill="currentColor"></rect>
-      </svg>
-      <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <path d="M3 1.5 L10.5 6 L3 10.5 Z" fill="currentColor"></path>
-      </svg>
-    </button>
   </div>
 
   <Bio />
@@ -298,45 +287,4 @@ const total = String(heroWorks.length).padStart(2, "0");
     transform-origin: left center;
   }
 
-  .rail .count {
-    font-family: var(--mincho);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--ash);
-    white-space: nowrap;
-    padding-left: 8px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .rail .toggle {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    color: var(--ash);
-    transition: color 0.25s;
-  }
-
-  .rail .toggle:hover {
-    color: var(--ink);
-  }
-
-  .rail .toggle svg {
-    width: 11px;
-    height: 11px;
-    display: block;
-  }
-
-  .rail .toggle .i-play {
-    display: none;
-  }
-
-  .rail .toggle[data-paused] .i-pause {
-    display: none;
-  }
-
-  .rail .toggle[data-paused] .i-play {
-    display: block;
-  }
 </style>
