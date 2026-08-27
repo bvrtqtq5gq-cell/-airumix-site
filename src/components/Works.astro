@@ -1,57 +1,40 @@
 ---
-import WorksCard from "./WorksCard.astro";
+import WorkCard from "./WorkCard.astro";
 import { works } from "../data/works";
 
-const count = String(works.length).padStart(2, "0");
+// 見出しの「六点」と対で動かすこと
+const TOP_COUNT = 6;
+const top = works.slice(0, TOP_COUNT);
 ---
 
 <section class="wrap block" id="works">
-  <div class="sec-head">
-    <h2>Works</h2>
-    <p class="eyebrow">Selected — {count}</p>
+  <div class="sec-head" data-reveal>
+    <h2><small>Selected Works</small>担当作品</h2>
+    <p class="jlabel">近作より六点</p>
   </div>
 
   <div class="grid">
-    {works.map((work, i) => <WorksCard work={work} index={i + 1} />)}
+    {top.map((work) => <WorkCard work={work} />)}
   </div>
 
-  <a class="more" href="https://www.foriio.com/airumix">全ての実績を見る →</a>
+  <a class="more" href="/works/" data-reveal>担当作品をすべて見る　—</a>
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    gap: clamp(20px, 2.6vw, 36px) clamp(16px, 2vw, 28px);
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (max-width: 900px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 560px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .more {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-top: clamp(32px, 4vw, 52px);
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    border-bottom: 1.5px solid var(--ink);
-    padding-bottom: 3px;
-    transition: gap 0.2s;
+    gap: 14px;
+    margin-top: clamp(44px, 6vw, 76px);
+    font-family: var(--mincho);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 5px;
+    transition: gap 0.35s var(--ease);
   }
 
   .more:hover {
-    gap: 16px;
+    gap: 26px;
   }
 </style>

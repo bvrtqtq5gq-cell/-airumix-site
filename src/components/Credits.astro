@@ -5,22 +5,21 @@ import { clients } from "../data/clients";
 
 <section class="credits" id="credits">
   <div class="wrap block">
-    <div class="sec-head">
-      <h2>Credits</h2>
-      <p class="eyebrow">Recording / Mix / Mastering</p>
+    <div class="sec-head" data-reveal>
+      <h2><small>Credits</small>実績</h2>
+      <p class="jlabel">敬称略</p>
     </div>
 
-    <dl>
+    <dl data-reveal>
       {
         credits.map(({ group, members }) => (
           <div class="crow">
             <dt>{group}</dt>
             <dd>
-              {members.map((name, i) => (
-                <>
-                  {i > 0 && <span class="sep">/</span>}
-                  {name}
-                </>
+              {/* 区切りの「/」は ::before で描く。文字として置くと
+                  薄い色がコントラスト要件に引っかかる。 */}
+              {members.map((name) => (
+                <span>{name}</span>
               ))}
             </dd>
           </div>
@@ -28,8 +27,8 @@ import { clients } from "../data/clients";
       }
     </dl>
 
-    <p class="eyebrow clients-label">主要取引先</p>
-    <div class="clients">
+    <p class="jlabel clients-label" data-reveal>主要取引先</p>
+    <div class="clients" data-reveal>
       {clients.map((c) => <span>{c}</span>)}
     </div>
   </div>
@@ -46,9 +45,9 @@ import { clients } from "../data/clients";
 
   .crow {
     display: grid;
-    grid-template-columns: 210px 1fr;
-    gap: 8px 32px;
-    padding-block: 16px;
+    grid-template-columns: 220px 1fr;
+    gap: 8px 40px;
+    padding-block: 20px;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -57,30 +56,32 @@ import { clients } from "../data/clients";
   }
 
   .crow dt {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ash);
-    padding-top: 5px;
+    font-family: var(--mincho);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    padding-top: 2px;
   }
 
   .crow dd {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.85;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.03em;
+    color: #3a3a42;
   }
 
-  .sep {
-    color: #cfcfd6;
-    padding-inline: 6px;
+  .crow dd span + span::before {
+    content: "/";
+    color: #c9c9d1;
+    padding-inline: 8px;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 660px) {
     .crow {
       grid-template-columns: 1fr;
-      gap: 2px;
-      padding-block: 14px;
+      gap: 4px;
+      padding-block: 16px;
     }
     .crow dt {
       padding-top: 0;
@@ -88,21 +89,23 @@ import { clients } from "../data/clients";
   }
 
   .clients-label {
-    margin-top: 56px;
+    margin-top: 64px;
   }
 
   .clients {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 0;
-    margin-top: clamp(36px, 5vw, 60px);
-    font-size: 14.5px;
+    gap: 8px 0;
+    margin-top: clamp(44px, 6vw, 72px);
   }
 
   .clients span {
-    padding-right: 14px;
-    margin-right: 14px;
-    border-right: 1px solid #dddde3;
+    font-family: var(--mincho);
+    font-size: 14.5px;
+    letter-spacing: 0.08em;
+    padding-right: 18px;
+    margin-right: 18px;
+    border-right: 1px solid #dcdce2;
   }
 
   .clients span:last-child {

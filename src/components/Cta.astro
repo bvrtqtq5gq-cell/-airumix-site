@@ -1,17 +1,21 @@
 ---
+// フォーム移行が済むまでは WordPress 側を絶対URLで指す。
+// 相対の /form/ にすると Astro 側にページが無く 404 になる。
+const FORM_URL = "https://airumix.com/form/";
 ---
 
 <section class="cta" id="contact">
   <div class="wrap block cta-in">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>音源を送るところから<br />始めましょう。</h2>
-      <div class="contact-list">
-        <a href="https://x.com/airu_mix">X @airu_mix</a>
+    <div data-reveal>
+      <p class="label">Contact</p>
+      <h2>歌の魅力を最大限に<br />引き出すMix を<em>。</em></h2>
+      <p class="cta-sub">音源がまだなくても構いません。企画の段階からご相談いただけます。</p>
+      <div class="contacts">
+        <a href="https://x.com/airu_mix">X — @airu_mix</a>
         <a href="mailto:info@airumix.com">info@airumix.com</a>
       </div>
     </div>
-    <a class="cta-btn" href="https://airumix.com/form/">依頼フォームへ →</a>
+    <a class="cta-btn" href={FORM_URL} data-reveal>ご依頼・ご相談フォーム　—</a>
   </div>
 </section>
 
@@ -24,53 +28,68 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 32px;
+    gap: 40px;
     flex-wrap: wrap;
   }
 
   .cta h2 {
-    font-family: var(--jp);
-    font-weight: 700;
-    margin: 10px 0 0;
-    font-size: clamp(26px, 4.4vw, 52px);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-family: var(--mincho);
+    font-weight: 600;
+    margin: 16px 0 0;
+    font-size: clamp(26px, 4.6vw, 58px);
+    line-height: 1.36;
+    letter-spacing: 0.06em;
+  }
+
+  .cta h2 em {
+    font-style: normal;
+    color: var(--shu);
+  }
+
+  .cta-sub {
+    margin: 26px 0 0;
+    max-width: 28em;
+    font-family: var(--mincho);
+    font-size: 14px;
+    line-height: 2.1;
+    letter-spacing: 0.04em;
+    color: #3a3a42;
   }
 
   .cta-btn {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
     background: var(--ink);
     color: #fff;
-    padding: 16px 26px;
-    border-radius: 2px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    transition: background 0.2s;
+    padding: 20px 34px;
+    font-family: var(--mincho);
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    transition: background 0.4s var(--ease);
   }
 
   .cta-btn:hover {
-    background: var(--clip);
+    background: var(--shu);
   }
 
-  .contact-list {
+  .contacts {
     display: flex;
-    gap: 24px;
+    gap: 28px;
     flex-wrap: wrap;
-    margin-top: 26px;
-    font-family: var(--mono);
-    font-size: 12px;
+    margin-top: 32px;
+    font-size: 12.5px;
     color: var(--ash);
   }
 
-  .contact-list a {
+  .contacts a {
     border-bottom: 1px solid var(--rule);
+    transition:
+      border-color 0.3s,
+      color 0.3s;
   }
 
-  .contact-list a:hover {
+  .contacts a:hover {
     color: var(--ink);
     border-color: var(--ink);
   }

@@ -12,7 +12,7 @@ import Lightbox from "../components/Lightbox.astro";
 
 <BaseLayout
   title="AiruMix — Recording / Mix / Mastering"
-  description="歌ってみたの Mix から、ライブの本番オペレート、レコーディングまで。VTuber・ネットシーンのアーティストを中心に制作しています。"
+  description="歌い手・VTuber を中心に、Mixing / Recording Engineer として活動しています。歌みた Mix、パラ Mix、レコーディングまで承ります。"
 >
   <Header />
 
@@ -28,4 +28,8 @@ import Lightbox from "../components/Lightbox.astro";
 
   {/* モーダルはページに 1 つだけ */}
   <Lightbox />
+
+  <script>
+    import "../scripts/reveal";
+  </script>
 </BaseLayout>

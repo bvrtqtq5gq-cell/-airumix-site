@@ -1,95 +1,340 @@
 ---
-import PlayerStage from "./PlayerStage.astro";
-import { works } from "../data/works";
+import Thumb from "./Thumb.astro";
+import Bio from "./Bio.astro";
+import { heroWorks } from "../data/works";
 import { ytid } from "../lib/youtube";
 
-// 最新作 = works の先頭。ヒーロー用に動画IDを別途持たない。
-const latest = works[0];
-const videoId = ytid(latest.youtubeUrl);
+const first = heroWorks[0];
+const firstId = ytid(first.youtubeUrl);
+const total = String(heroWorks.length).padStart(2, "0");
 ---
 
-<section class="wrap hero">
-  <div class="hero-top">
-    <p class="eyebrow">Recording / Mix / Mastering — Tokyo</p>
-    <p class="eyebrow">Latest work</p>
+<section class="wrap hero" id="hero">
+  <div class="hero-head">
+    <p class="tag">Mixing / Recording Engineer</p>
+    <p class="label">Tokyo, Japan</p>
   </div>
 
-  <PlayerStage
-    videoId={videoId}
-    title={latest.title}
-    artist={latest.artist}
-    role={latest.role}
-    fallbackImage={latest.tmpImage}
-    mode="inline"
-    eager
-  />
+  <div
+    class="stage intro"
+    id="stage"
+    data-cursor-dark
+    data-cursor={firstId ? "play" : undefined}
+    data-yt={firstId}
+  >
+    {
+      heroWorks.map((w, i) => (
+        <div
+          class:list={["slide", i === 0 && "on"]}
+          data-title={w.title}
+          data-artist={w.artist}
+          data-role={w.role}
+          data-video-id={ytid(w.youtubeUrl)}
+        >
+          <Thumb
+            videoId={ytid(w.youtubeUrl)}
+            fallbackImage={w.tmpImage}
+            alt=""
+            eager={i === 0}
+            deferred={i !== 0}
+          />
+        </div>
+      ))
+    }
 
-  <div class="hero-meta">
-    <div>
-      <h1 class="hero-title">{latest.title}</h1>
-      <p class="hero-artist">{latest.artist}</p>
+    <div class="veil"></div>
+
+    {/* クリック対象は透明なボタン。div に onclick を付けると
+        キーボードから再生できなくなる。h1 はボタンの中に置けないので、
+        .track を pointer-events:none にしてこのボタンへ通す。 */}
+    <button
+      class="stage-hit"
+      id="stage-hit"
+      type="button"
+      aria-label={`${first.title}を再生`}
+      disabled={!firstId}
+    ></button>
+
+    <div class="track" id="track">
+      <div>
+        <h1 id="t-title">{first.title}</h1>
+        <p class="who" id="t-who">{first.artist}</p>
+      </div>
+      <p class="role" id="t-role">{first.role}</p>
     </div>
-    <p class="hero-role">{latest.role}</p>
   </div>
 
-  <p class="lede">
-    歌ってみたの Mix から、ライブの本番オペレート、レコーディングまで。
-    VTuber・ネットシーンのアーティストを中心に、声の質感をそのまま届けることを軸に制作しています。
-  </p>
+  <div class="rail" id="rail">
+    {
+      heroWorks.map((w, i) => (
+        <button
+          type="button"
+          class="dot"
+          data-i={i}
+          aria-label={`${w.title}に切り替え`}
+          aria-current={i === 0 ? "true" : "false"}
+        >
+          <span class="bar">
+            <i />
+          </span>
+        </button>
+      ))
+    }
+    <span class="count" id="hero-count">01 / {total}</span>
+    <button type="button" class="toggle" id="hero-toggle" aria-label="スライドショーを一時停止">
+      <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect x="2" y="1.5" width="2.5" height="9" fill="currentColor"></rect>
+        <rect x="7.5" y="1.5" width="2.5" height="9" fill="currentColor"></rect>
+      </svg>
+      <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path d="M3 1.5 L10.5 6 L3 10.5 Z" fill="currentColor"></path>
+      </svg>
+    </button>
+  </div>
+
+  <Bio />
 </section>
+
+<script>
+  import "../scripts/thumb-fallback";
+  import "../scripts/hero";
+</script>
 
 <style>
   .hero {
-    padding-top: clamp(40px, 7vw, 84px);
-    padding-bottom: clamp(48px, 7vw, 96px);
+    padding-top: calc(var(--header-h) + clamp(36px, 6vw, 76px));
+    padding-bottom: clamp(56px, 8vw, 110px);
   }
 
-  .hero-top {
+  .hero-head {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 20px;
+    align-items: flex-end;
+    gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: clamp(24px, 4vw, 44px);
+    margin-bottom: clamp(20px, 3vw, 38px);
   }
 
-  .hero-meta {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px 24px;
-    align-items: end;
-    margin-top: 22px;
-  }
-
-  .hero-title {
-    font-family: var(--jp);
-    font-weight: 700;
-    font-size: clamp(30px, 5.6vw, 64px);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+  .hero-head .tag {
+    font-family: var(--mincho);
+    font-size: clamp(13px, 1.4vw, 15px);
+    letter-spacing: 0.3em;
     margin: 0;
   }
 
-  .hero-artist {
-    margin: 6px 0 0;
-    color: var(--ash);
-    font-size: 14px;
+  /* ---------- stage ---------- */
+
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+    background: var(--quiet);
   }
 
-  .hero-role {
-    font-family: var(--mono);
-    font-size: 11px;
+  .stage.intro {
+    animation: unmask 1.4s var(--ease) both;
+  }
+
+  @keyframes unmask {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.7s var(--ease);
+  }
+
+  .slide.on {
+    opacity: 1;
+  }
+
+  .slide :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      178deg,
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0) 42%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+
+  .track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    pointer-events: none;
+    padding: clamp(18px, 3vw, 40px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #fff;
+    transition: opacity 0.45s;
+  }
+
+  .track h1 {
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: clamp(24px, 4.4vw, 58px);
+    line-height: 1.16;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-shadow: 0 1px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .track .who {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    margin: 8px 0 0;
+    opacity: 0.86;
+  }
+
+  .track .role {
+    font-family: var(--mincho);
+    font-size: 12px;
+    letter-spacing: 0.26em;
+    white-space: nowrap;
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  .track.fade {
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+
+  .stage-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stage-hit:disabled {
+    cursor: default;
+  }
+
+  .stage :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 5;
+  }
+
+  .stage.playing .veil,
+  .stage.playing .track {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- indicator ---------- */
+  /* 幅は JS が毎フレーム transform で描く。CSS transition は使わない。 */
+
+  .rail {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .rail .dot {
+    flex: 1;
+    position: relative;
+    height: 2px;
+  }
+
+  /* 見た目は 2px のまま、当たり判定だけ 24px に広げる（WCAG 2.5.8） */
+  .rail .dot::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 24px;
+    transform: translateY(-50%);
+  }
+
+  .rail .bar {
+    display: block;
+    position: relative;
+    height: 2px;
+    background: var(--rule);
+    overflow: hidden;
+  }
+
+  .rail .bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .rail .count {
+    font-family: var(--mincho);
+    font-size: 12px;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: var(--ash);
     white-space: nowrap;
+    padding-left: 8px;
+    font-variant-numeric: tabular-nums;
   }
 
-  .lede {
-    max-width: 34em;
-    margin: clamp(28px, 4vw, 44px) 0 0;
-    font-size: clamp(15px, 1.5vw, 17px);
-    line-height: 2.05;
-    color: #2a2a31;
+  .rail .toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: var(--ash);
+    transition: color 0.25s;
+  }
+
+  .rail .toggle:hover {
+    color: var(--ink);
+  }
+
+  .rail .toggle svg {
+    width: 11px;
+    height: 11px;
+    display: block;
+  }
+
+  .rail .toggle .i-play {
+    display: none;
+  }
+
+  .rail .toggle[data-paused] .i-pause {
+    display: none;
+  }
+
+  .rail .toggle[data-paused] .i-play {
+    display: block;
   }
 </style>

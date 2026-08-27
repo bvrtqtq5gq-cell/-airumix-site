@@ -18,22 +18,28 @@ const { title, heading, description } = Astro.props;
   <main class="wrap block doc" id="top">
     <div class="sec-head">
       <h1>{heading}</h1>
-      <p class="eyebrow">AiruMix</p>
+      <p class="jlabel">AiruMix</p>
     </div>
     <slot />
   </main>
 
   <Footer />
+
+  <script>
+    import "../scripts/reveal";
+  </script>
 </BaseLayout>
 
 <style>
   .doc {
     max-width: 860px;
+    /* ヘッダーが position:fixed なので、本文の頭を明示的に押し下げる */
+    padding-top: calc(var(--header-h) + clamp(56px, 8vw, 120px));
   }
 
   /* slot で流し込まれる本文はページ側のスコープになるため :global で当てる */
   .doc :global(h2) {
-    font-family: var(--jp);
+    font-family: var(--mincho);
     font-size: clamp(16px, 2vw, 19px);
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -67,7 +73,7 @@ const { title, heading, description } = Astro.props;
     top: 0.95em;
     width: 6px;
     height: 1.5px;
-    background: var(--clip);
+    background: var(--shu);
   }
 
   .doc :global(p) {
@@ -117,7 +123,7 @@ const { title, heading, description } = Astro.props;
       padding-block: 14px;
     }
     .doc :global(.drow dt) {
-      font-family: var(--mono);
+      font-family: var(--mincho);
       font-size: 11px;
       letter-spacing: 0.08em;
       padding-top: 0;

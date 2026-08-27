@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/icon.png";
+---
+
+<div class="bio" data-reveal>
+  <div class="bio-id">
+    <Image class="bio-mark" src={icon} alt="" width={132} densities={[1, 2]} />
+    <p class="bio-name">アイル<span>Airu</span></p>
+  </div>
+
+  {/* 日本語の折り返しは .ph（inline-block）で文節ごとに分割不可の塊にする。
+      word-break: auto-phrase / text-wrap: pretty はブラウザ差が出るので使わない。 */}
+  <div class="lede">
+    <p>
+      <span class="ph">これまで</span><span class="ph"
+        ><strong>株式会社サウンド・シティ</strong>にて</span
+      ><span class="ph">レコーディングエンジニアとして</span><span class="ph">勤務し、</span><br
+      /><span class="ph">メジャーアーティスト、</span><span class="ph">劇伴作品などの</span><span
+        class="ph">レコーディング現場を経験。</span
+      >
+    </p>
+    <p>
+      <span class="ph">現在は</span><span class="ph">歌い手や VTuber を</span><span class="ph"
+        >中心に</span
+      ><span class="ph"><strong>Mixing / Recording Engineer</strong> として</span><span class="ph"
+        >活動しています。</span
+      >
+    </p>
+  </div>
+</div>
+
+<style>
+  .bio {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(26px, 4vw, 68px);
+    align-items: start;
+    margin: clamp(44px, 6vw, 84px) 0 0;
+  }
+
+  .bio-id {
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .bio-id :global(.bio-mark) {
+    width: clamp(86px, 9vw, 132px);
+    height: auto;
+    opacity: 0.9;
+  }
+
+  .bio-name {
+    margin: 16px 0 0;
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: clamp(19px, 2vw, 25px);
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+  }
+
+  .bio-name span {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  @media (max-width: 700px) {
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .bio-id {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 20px;
+      text-align: left;
+    }
+    .bio-name {
+      margin: 0;
+    }
+  }
+
+  /* 3行に固定するので max-width は掛けない */
+  .lede {
+    margin: 0;
+    max-width: none;
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(15.5px, 1.5vw, 18.5px);
+    line-height: 2.25;
+    letter-spacing: 0.04em;
+  }
+
+  .lede p {
+    margin: 0;
+    line-break: strict;
+  }
+
+  .lede .ph {
+    display: inline-block;
+  }
+
+  .lede p + p {
+    margin-top: 1.35em;
+  }
+
+  .lede strong {
+    font-weight: 600;
+  }
+</style>

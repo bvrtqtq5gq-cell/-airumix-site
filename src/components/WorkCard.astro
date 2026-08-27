@@ -1,0 +1,106 @@
+---
+import Thumb from "./Thumb.astro";
+import { ytid } from "../lib/youtube";
+import type { Work } from "../data/types";
+
+type Props = {
+  work: Work;
+};
+
+const { work } = Astro.props;
+const id = ytid(work.youtubeUrl);
+---
+
+<article data-reveal data-role={work.role}>
+  <div class="card-media" data-cursor-dark data-cursor={id ? "play" : undefined}>
+    {
+      /* 再生できるものだけがボタン。サムネはボタンが名前を持つので alt=""。
+         再生できないものはボタンにしないため、alt が唯一の情報になる。 */
+      id ? (
+        <button
+          class="card-hit"
+          type="button"
+          data-video-id={id}
+          data-title={work.title}
+          data-artist={work.artist}
+          data-role={work.role}
+          aria-label={`${work.title}を再生`}
+        >
+          <Thumb videoId={id} alt="" />
+        </button>
+      ) : (
+        <div class="card-hit">
+          <Thumb videoId="" fallbackImage={work.tmpImage} alt={work.title} />
+        </div>
+      )
+    }
+  </div>
+
+  <div class="card-body">
+    <h3>{work.title}</h3>
+    <p>{work.artist}</p>
+    <span class="role">{work.role}</span>
+  </div>
+</article>
+
+<style>
+  /* 絞り込みで外れたカード */
+  article.hide {
+    display: none;
+  }
+
+  .card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--quiet);
+  }
+
+  .card-hit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .card-hit :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.1s var(--ease);
+  }
+
+  .card-media:hover .card-hit :global(img) {
+    transform: scale(1.055);
+  }
+
+  .card-body {
+    padding-top: 16px;
+  }
+
+  .card-body h3 {
+    font-family: var(--mincho);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  .card-body p {
+    margin: 5px 0 0;
+    color: var(--ash);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .card-body .role {
+    display: block;
+    margin-top: 9px;
+    font-family: var(--mincho);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ash);
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+/**
+ * カーソル追従。リング（遅延追従）＋ドット（即時追従）の2層。
+ *
+ * 色の切り替えは `data-cursor-dark` / `data-cursor="play"` 属性で明示的に行う。
+ * mix-blend-mode: difference は使わない — clip-path やアニメーションが
+ * 合成レイヤーを作ると、ブレンド対象から背景画像が外れてリングが消える。
+ *
+ * .cursor は .cursor-dot の直前に置くこと（`.cursor.play + .cursor-dot` で
+ * ドットを消しているため、順序が変わると効かなくなる）。
+ */
+---
+
+<div class="cursor" id="cur" aria-hidden="true"><span>Play</span></div>
+<div class="cursor-dot" id="curdot" aria-hidden="true"></div>
+
+<script>
+  import "../scripts/cursor";
+</script>
+
+<style>
+  .cursor,
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 200;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+
+  .cursor {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ink);
+    display: grid;
+    place-items: center;
+    transition:
+      width 0.42s var(--ease),
+      height 0.42s var(--ease),
+      background-color 0.42s var(--ease),
+      border-color 0.3s,
+      opacity 0.3s;
+  }
+
+  .cursor span {
+    font-family: var(--mincho);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0;
+    transition:
+      opacity 0.26s,
+      color 0.3s;
+  }
+
+  .cursor-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--ink);
+    transition:
+      background-color 0.3s,
+      opacity 0.3s;
+  }
+
+  /* 暗い領域では白へ */
+  .cursor.dark {
+    border-color: #fff;
+  }
+  .cursor.dark span {
+    color: #fff;
+  }
+  .cursor-dot.dark {
+    background: #fff;
+  }
+
+  .cursor.hover {
+    width: 62px;
+    height: 62px;
+  }
+
+  .cursor.play {
+    width: 104px;
+    height: 104px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .cursor.play.light {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  .cursor.play span {
+    opacity: 1;
+  }
+  .cursor.play + .cursor-dot {
+    opacity: 0;
+  }
+
+  /* ネイティブカーソルを隠すのは、JS がカーソルを描けている環境だけ */
+  @media (hover: hover) and (pointer: fine) {
+    :global(body.cursorless),
+    :global(body.cursorless *) {
+      cursor: none !important;
+    }
+  }
+
+  /* タッチデバイスでは完全に無効化してネイティブカーソルに戻す */
+  @media (hover: none), (pointer: coarse) {
+    .cursor,
+    .cursor-dot {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor,
+    .cursor-dot {
+      display: none;
+    }
+    :global(body.cursorless),
+    :global(body.cursorless *) {
+      cursor: auto !important;
+    }
+  }
+</style>

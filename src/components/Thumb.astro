@@ -1,0 +1,36 @@
+---
+import { maxres, hqres } from "../lib/youtube";
+
+type Props = {
+  /** 空文字なら fallbackImage を使う */
+  videoId: string;
+  fallbackImage?: string;
+  alt: string;
+  /**
+   * true にすると src を出さず data-src に退避する。
+   * ヒーローのスライドは重なって全部ビューポート内に入るため、
+   * loading="lazy" では遅延されない。1枚先だけ JS が差し込む。
+   */
+  deferred?: boolean;
+  eager?: boolean;
+};
+
+const { videoId, fallbackImage, alt, deferred = false, eager = false } = Astro.props;
+
+const src = videoId ? maxres(videoId) : (fallbackImage ?? "");
+const fb = videoId ? hqres(videoId) : undefined;
+
+// src 無しの <img> は不正なので、通信の発生しない 1x1 を置いておく
+const BLANK =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+---
+
+<img
+  src={deferred ? BLANK : src}
+  data-src={deferred ? src : undefined}
+  data-fb={fb}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : undefined}
+  decoding={eager ? "sync" : "async"}
+/>

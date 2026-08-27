@@ -1,26 +1,33 @@
 ---
+import Logo from "./Logo.astro";
+
+type Props = {
+  /** /works にいるときだけ Works に aria-current を付ける */
+  current?: "works";
+};
+
+const { current } = Astro.props;
 ---
 
 <header class="masthead">
   <div class="wrap masthead-in">
-    {/* サブページからも効くように絶対パスで持つ */}
-    <a class="logo" href="/">AiruMix</a>
+    <Logo href="/" />
     <nav class="nav">
-      <a href="/#works">Works</a>
+      <a href="/works/" aria-current={current === "works" ? "page" : undefined}>Works</a>
       <a class="hide-sm" href="/#credits">Credits</a>
       <a href="/#price">Price</a>
-      <a class="go" href="/#contact">依頼する</a>
+      <a class="go" href="/#contact">ご依頼</a>
     </nav>
   </div>
 </header>
 
 <style>
   .masthead {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(14px);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px) saturate(1.4);
     border-bottom: 1px solid var(--rule);
   }
 
@@ -28,42 +35,40 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
-  }
-
-  .logo {
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: 17px;
-    letter-spacing: -0.02em;
+    height: var(--header-h);
   }
 
   .nav {
     display: flex;
-    gap: clamp(14px, 2.4vw, 30px);
+    gap: clamp(16px, 2.6vw, 38px);
     align-items: center;
   }
 
   .nav a {
-    font-family: var(--mono);
+    font-family: var(--sans);
     font-size: 11px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ash);
-    transition: color 0.18s;
+    transition: color 0.25s;
   }
 
-  .nav a:hover {
+  .nav a:hover,
+  .nav a[aria-current] {
     color: var(--ink);
   }
 
   .nav .go {
+    font-family: var(--mincho);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: none;
     color: var(--ink);
-    border-bottom: 1.5px solid var(--clip);
-    padding-bottom: 2px;
+    border-bottom: 1px solid var(--shu);
+    padding-bottom: 3px;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .nav .hide-sm {
       display: none;
     }

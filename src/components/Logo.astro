@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/icon.png";
+
+type Props = {
+  href?: string;
+};
+
+const { href = "/" } = Astro.props;
+---
+
+{/* .logo は flex なので、テキストは必ず <span> で包む。
+    テキストノードも独立したフレックスアイテムになり、
+    包まないと gap が Airu / M / ix の間に入る。 */}
+<a class="logo" href={href}>
+  <Image src={icon} alt="" width={34} densities={[1, 2]} loading="eager" />
+  <span>Airu<em>M</em>ix</span>
+</a>
+
+<style>
+  .logo {
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .logo img {
+    width: 34px;
+    height: auto;
+    opacity: 0.92;
+  }
+
+  .logo em {
+    font-style: normal;
+    color: var(--shu);
+  }
+</style>
