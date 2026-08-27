@@ -66,6 +66,12 @@
       opacity 0.3s;
   }
 
+  /* iframe の上・ウィンドウ外では自前のカーソルを消す */
+  .cursor.off,
+  .cursor-dot.off {
+    opacity: 0;
+  }
+
   /* 暗い領域では白へ */
   .cursor.dark {
     border-color: #fff;

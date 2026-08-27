@@ -18,6 +18,18 @@ if (fine.matches && !reduced.matches) {
     let rx = mx;
     let ry = my;
 
+    /**
+     * iframe の中に入ると mousemove は親ドキュメントへ届かない。
+     * リングがその場で固まって「カーソルが動かせない」ように見えるので、
+     * iframe の上にいる間は自前のカーソルを隠してネイティブに戻す。
+     * こうすると YouTube のコントロールも普通に扱える。
+     */
+    const setHidden = (hidden: boolean): void => {
+      ring.classList.toggle("off", hidden);
+      dot.classList.toggle("off", hidden);
+      document.body.classList.toggle("cursorless", !hidden);
+    };
+
     addEventListener(
       "mousemove",
       (e) => {
@@ -39,6 +51,15 @@ if (fine.matches && !reduced.matches) {
       { passive: true },
     );
 
+    // iframe への出入りは mouseover だけが拾える（中の移動は届かない）
+    document.addEventListener(
+      "mouseover",
+      (e) => {
+        setHidden(!!(e.target as Element | null)?.closest("iframe"));
+      },
+      { passive: true },
+    );
+
     // リングだけ遅れて追いつく
     (function follow() {
       rx += (mx - rx) * 0.17;
@@ -47,13 +68,7 @@ if (fine.matches && !reduced.matches) {
       requestAnimationFrame(follow);
     })();
 
-    addEventListener("mouseleave", () => {
-      ring.style.opacity = "0";
-      dot.style.opacity = "0";
-    });
-    addEventListener("mouseenter", () => {
-      ring.style.opacity = "1";
-      dot.style.opacity = "1";
-    });
+    addEventListener("mouseleave", () => setHidden(true));
+    addEventListener("mouseenter", () => setHidden(false));
   }
 }
