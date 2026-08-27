@@ -5,12 +5,11 @@
  */
 ---
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="動画プレイヤー">
+{/* 背景が暗いので、カーソルは中全体で白。 */}
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="動画プレイヤー" data-cursor-dark>
   <button class="lb-close" id="lb-close" type="button">閉じる ✕</button>
   <div class="lb-inner">
-    {/* 暗いのは映像の枠だけ。.lb 全体に data-cursor-dark を付けると、
-        ほぼ白の背景に白いリングが描かれてカーソルが見えなくなる。 */}
-    <div class="lb-stage" id="lb-stage" data-cursor-dark></div>
+    <div class="lb-stage" id="lb-stage"></div>
     <div class="lb-meta">
       <div>
         <h3 id="lb-title"></h3>
@@ -26,13 +25,17 @@
 </script>
 
 <style>
+  /* ほぼ不透明な白で覆うと、別のページへ遷移したように見えてしまう。
+     暗い半透明にしてサイトを透かし、その上に映像が浮いている状態にする。
+     暗い側に振るのは、後ろに何が来ても文字のコントラストが読める側に
+     倒れるため（白背景のページを透かしても合成は十分暗くなる）。 */
   .lb {
     position: fixed;
     inset: 0;
     z-index: 90;
     display: none;
-    background: rgba(252, 252, 252, 0.96);
-    backdrop-filter: blur(26px);
+    background: rgba(13, 13, 16, 0.82);
+    backdrop-filter: blur(8px) saturate(0.9);
     padding: var(--gutter);
     overflow-y: auto;
   }
@@ -40,7 +43,7 @@
   .lb.open {
     display: grid;
     place-items: center;
-    animation: lbin 0.5s var(--ease);
+    animation: lbin 0.38s var(--ease);
   }
 
   @keyframes lbin {
@@ -56,11 +59,28 @@
     width: min(1200px, 100%);
   }
 
+  /* 中身だけ少し遅れて立ち上がると「上に開いた」感じになる */
+  .lb.open .lb-inner {
+    animation: lbpanel 0.5s var(--ease) both;
+  }
+
+  @keyframes lbpanel {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .lb-stage {
     position: relative;
     aspect-ratio: 16 / 9;
     background: #000;
     overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   }
 
   /* iframe はスクリプトが差し込むのでスコープ外扱いになる */
@@ -87,11 +107,12 @@
     margin: 0;
     font-size: clamp(19px, 2.6vw, 30px);
     letter-spacing: 0.06em;
+    color: #fff;
   }
 
   .lb-meta p {
     margin: 6px 0 0;
-    color: var(--ash);
+    color: rgba(255, 255, 255, 0.72);
     font-size: 13px;
   }
 
@@ -99,7 +120,7 @@
     font-family: var(--mincho);
     font-size: 12px;
     letter-spacing: 0.24em;
-    color: var(--ash);
+    color: rgba(255, 255, 255, 0.72);
   }
 
   .lb-close {
@@ -111,11 +132,15 @@
     font-size: 13px;
     letter-spacing: 0.22em;
     padding: 8px 4px;
-    border-bottom: 1px solid var(--ink);
+    color: rgba(255, 255, 255, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    transition:
+      color 0.25s,
+      border-color 0.25s;
   }
 
   .lb-close:hover {
-    color: var(--shu);
-    border-color: var(--shu);
+    color: #fff;
+    border-color: #fff;
   }
 </style>
