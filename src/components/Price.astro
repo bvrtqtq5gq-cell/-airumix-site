@@ -10,11 +10,12 @@
   <div class="price-grid" data-reveal>
     <div class="price-col">
       <h3>歌みた Mix</h3>
-      <div class="line"><span>フルコーラス</span><b>12,000</b></div>
-      <div class="line"><span>ワンコーラス</span><b>7,000</b></div>
-      <div class="line"><span>Shorts</span><b>4,000</b></div>
+      <div class="line"><span>フルコーラス</span><b>15,000〜20,000</b></div>
+      <div class="line"><span>ワンコーラス</span><b>7,000〜10,000</b></div>
+      <div class="line"><span>Shorts</span><b>5,000</b></div>
       <p class="jlabel opt">オプション</p>
-      <div class="line"><span>納期 5日以内</span><b>+5,000</b></div>
+      <div class="line"><span>納期 2週間以内</span><b>+2,000</b></div>
+      <div class="line"><span>納期 1週間以内</span><b>+5,000</b></div>
       <div class="line"><span>納期 3日以内</span><b>+8,000</b></div>
       <div class="line"><span>コラボ</span><b>+5,000 / 人</b></div>
       <div class="line"><span>ガイドメロ作成</span><b>+4,000</b></div>
@@ -22,11 +23,10 @@
 
     <div class="price-col">
       <h3>パラ Mix</h3>
-      <div class="line"><span>弾き語り</span><b>12,000 —</b></div>
-      <div class="line"><span>その他</span><b>25,000 —</b></div>
+      {/* 単価が1本になったので、見出しの繰り返しになる行ラベルは置かない */}
+      <div class="line solo"><b>25,000〜50,000</b></div>
       <p class="jlabel opt">オプション</p>
       <div class="line"><span>Vocal Edit</span><b>+6,000</b></div>
-      <p class="note">弾き語りには Vocal Edit が含まれます。</p>
     </div>
 
     <div class="price-col">
@@ -85,6 +85,11 @@
   .line span {
     font-size: 13.5px;
     letter-spacing: 0.04em;
+  }
+
+  /* 行ラベルを持たない単価行。金額の右揃えは他列と揃える */
+  .line.solo {
+    justify-content: flex-end;
   }
 
   .line b {
