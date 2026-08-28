@@ -147,6 +147,18 @@ export const works: Work[] = [
     role: "Mix / Mastering",
     youtubeUrl: "https://www.youtube.com/watch?v=cGKtsWEbx9k",
   },
+  {
+    title: "ただ君に晴れ",
+    artist: "朱名（無原唱レコード）",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=fsf7nZbeftE",
+  },
+  {
+    title: "High Tide",
+    artist: "江戸レナ",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=OTfPeNz0kh8",
+  },
 ];
 
 /** トップのスライドショーに出す作品。順序は works の並び順 */
