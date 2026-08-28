@@ -48,14 +48,28 @@ if (nav instanceof HTMLElement && ind instanceof HTMLElement) {
     .filter((s): s is { link: HTMLAnchorElement; el: HTMLElement } => s !== null);
 
   if (sections.length > 0) {
-    // scroll-padding-top と同じ値。アンカーで飛んだ直後、届いたセクションの
-    // 上端がちょうどこの位置に来るので、判定線をここより手前にすると
-    // 「まだ着いていない」と誤判定してしまう（実際に一度そうなった）。
-    // +1px はサブピクセルの丸め誤差の逃げ（ぴったり同値だと稀に判定漏れする）。
-    const line =
-      (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scroll-pad")) || 96) + 1;
+    const last = sections[sections.length - 1];
 
     function updateFromScroll(): void {
+      // ページ最下部まで来たら最後のリンクを強制的に current にする。
+      // CTA + フッターの高さがビューポートより短いと、後述の「画面の
+      // 35% ラインを通過したら」という条件だけでは、そもそも一番下の
+      // セクションがそのラインまで届く前に max scroll に達してしまい、
+      // 永遠に current にならない（実際に ご依頼 で起きた）。
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        moveTo(last.link);
+        return;
+      }
+
+      // 判定線はヘッダー直下（旧: --scroll-pad ≒ 96px）だと高すぎて、
+      // セクションがほとんど画面を通り過ぎるまで切り替わらなかった
+      // （＝実際に読んでいる位置と合わない）。画面の3割強まで下げる。
+      // --scroll-pad は「アンカー着地時にヘッダーへ隠れない余白」という
+      // 別の役目なので、ここでは使わずビューポート依存で毎回計算する。
+      const line = innerHeight * 0.35;
+
       let active: HTMLAnchorElement | null = null;
       for (const { link, el } of sections) {
         if (el.getBoundingClientRect().top <= line) active = link;
