@@ -56,27 +56,27 @@ export const works: Work[] = [
   // ---- 既存作品（foriio に無し／hero 以外） ----
   {
     title: "I sang",
-    artist: "Ash again",
+    artist: "透唄あずさ",
     role: "Mix / Mastering",
     youtubeUrl: "https://www.youtube.com/watch?v=yCL0hqx4hDk",
   },
   {
     title: "乙女解剖",
-    artist: "—",
+    artist: "おちびちゃん",
     role: "Mix / Mastering",
     tmpImage:
       "https://airumix.com/wp-content/uploads/2025/10/1d206a942c41ae20c1efeecc1f39254c.png",
   },
   {
     title: "星に名前を",
-    artist: "優莉",
+    artist: "優莉 Prod.HOMING ECHO",
     role: "Rec / Mix / Mastering",
     youtubeUrl: "https://www.youtube.com/watch?v=_RH5KhpT8uM",
   },
 
   // ---- foriio から追加（掲載順） ----
   {
-    title: "きちゃ良〜！3Dの綺沙良と一杯飲んでいかん？",
+    title: "綺沙良3Dお披露目配信",
     artist: "綺沙良（にじさんじ）",
     role: "Live",
     youtubeUrl: "https://www.youtube.com/watch?v=BQY_LRTObfM",
@@ -101,7 +101,7 @@ export const works: Work[] = [
   },
   {
     title: "フェイクダンス",
-    artist: "雨衣 and 重音テト",
+    artist: "NEKOZUME feat. 雨衣 and 重音テト",
     role: "Mix / Mastering",
     youtubeUrl: "https://www.youtube.com/watch?v=2HRW4aNgx6U",
   },
