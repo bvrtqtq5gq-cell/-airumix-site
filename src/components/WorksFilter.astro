@@ -1,24 +1,16 @@
 ---
-import type { Role, Work } from "../data/types";
-
-type Props = {
-  works: Work[];
-};
-
-const { works } = Astro.props;
-
-/* 選択肢は role から集計する。ハードコードしない。
-   ビルド時に出しておけば初期表示に JS が要らず、
-   ボタンが後から生えることによる CLS も起きない。 */
-const roles: Role[] = [...new Set(works.map((w) => w.role))];
+import { ROLE_CATEGORIES } from "../lib/roles";
 ---
 
+{/* 選択肢は固定の3種（Mix / Rec / Live）。件数は出さない。
+    Rec / Mix / Mastering の作品は Mix・Rec の両方の絞り込みに出てくる
+    ので、ボタン自体に件数を書くと合計が作品総数と合わなくなり誤解を招く。 */}
 <div class="filter" id="filter">
-  <button type="button" data-role="" aria-pressed="true">すべて</button>
+  <button type="button" data-category="" aria-pressed="true">すべて</button>
   {
-    roles.map((role) => (
-      <button type="button" data-role={role} aria-pressed="false">
-        {role}
+    ROLE_CATEGORIES.map((category) => (
+      <button type="button" data-category={category} aria-pressed="false">
+        {category}
       </button>
     ))
   }

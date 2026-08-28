@@ -1,5 +1,9 @@
 export type Role = "Mix / Mastering" | "Live" | "Rec / Mix / Mastering";
 
+/** /works の絞り込みで使う3種。role 1件が複数の category に属することがある
+ *  （Rec / Mix / Mastering は Mix にも Rec にも属する）。 */
+export type RoleCategory = "Mix" | "Rec" | "Live";
+
 export type Work = {
   title: string;
   artist: string;

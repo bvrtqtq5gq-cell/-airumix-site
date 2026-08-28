@@ -1,6 +1,7 @@
 ---
 import Thumb from "./Thumb.astro";
 import { ytid } from "../lib/youtube";
+import { roleCategories } from "../lib/roles";
 import type { Work } from "../data/types";
 
 type Props = {
@@ -9,9 +10,12 @@ type Props = {
 
 const { work } = Astro.props;
 const id = ytid(work.youtubeUrl);
+// 絞り込み用。Rec / Mix / Mastering の作品は "Mix Rec" のように
+// 複数入るので、空白区切りで持たせて includes() で判定する。
+const categories = roleCategories(work.role).join(" ");
 ---
 
-<article data-reveal data-role={work.role}>
+<article data-reveal data-roles={categories}>
   <div class="card-media" data-cursor-dark data-cursor={id ? "play" : undefined}>
     {
       /* 再生できるものだけがボタン。サムネはボタンが名前を持つので alt=""。
