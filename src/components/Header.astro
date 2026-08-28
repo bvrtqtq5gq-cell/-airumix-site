@@ -15,7 +15,7 @@ import Logo from "./Logo.astro";
     */}
     <nav class="nav" id="nav">
       <a href="/#works" data-section="works">Works</a>
-      <a class="hide-sm" href="/#credits" data-section="credits">Credits</a>
+      <a href="/#credits" data-section="credits">Credits</a>
       <a href="/#price" data-section="price">Price</a>
       <a class="go" href="/#contact" data-section="contact">ご依頼</a>
       <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
@@ -100,11 +100,5 @@ import Logo from "./Logo.astro";
     letter-spacing: 0.18em;
     text-transform: none;
     color: var(--ink);
-  }
-
-  @media (max-width: 680px) {
-    .nav .hide-sm {
-      display: none;
-    }
   }
 </style>

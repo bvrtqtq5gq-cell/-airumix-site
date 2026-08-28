@@ -10,10 +10,14 @@ const { href = "/" } = Astro.props;
 
 {/* .logo は flex なので、テキストは必ず <span> で包む。
     テキストノードも独立したフレックスアイテムになり、
-    包まないと gap が Airu / M / ix の間に入る。 */}
-<a class="logo" href={href}>
+    包まないと gap が Airu / M / ix の間に入る。
+
+    ワードマークはモバイル幅では隠してアイコンだけにする（そのぶんの
+    横幅を、ヘッダーの Credits リンクを常時表示させるために使う）。
+    aria-label はその状態でもリンクの名前が空にならないように。 */}
+<a class="logo" href={href} aria-label="AiruMix">
   <Mark class="mark" aria-hidden="true" />
-  <span>Airu<em>M</em>ix</span>
+  <span class="wordmark">Airu<em>M</em>ix</span>
 </a>
 
 <style>
@@ -37,5 +41,11 @@ const { href = "/" } = Astro.props;
   .logo em {
     font-style: normal;
     color: var(--shu);
+  }
+
+  @media (max-width: 680px) {
+    .wordmark {
+      display: none;
+    }
   }
 </style>
