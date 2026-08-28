@@ -32,6 +32,7 @@ import { ROLE_CATEGORIES } from "../lib/roles";
   }
 
   .filter button {
+    position: relative;
     font-family: var(--mincho);
     font-weight: 500;
     font-size: 14px;
@@ -42,6 +43,14 @@ import { ROLE_CATEGORIES } from "../lib/roles";
     transition:
       color 0.3s,
       border-color 0.3s;
+  }
+
+  /* 見た目のサイズは変えず、当たり判定だけ広げる（ヘッダーの
+     nav リンクと同じ手法）。 */
+  .filter button::before {
+    content: "";
+    position: absolute;
+    inset: -20px -10px;
   }
 
   .filter button:hover {
