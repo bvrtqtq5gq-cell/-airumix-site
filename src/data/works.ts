@@ -46,11 +46,11 @@ export const works: Work[] = [
     youtubeUrl: "https://www.youtube.com/watch?v=p4DwXipANrg",
   },
   {
-    title: "悪魔の踊り方",
-    artist: "うるみや（クロノヴァ）",
+    title: "ただ君に晴れ",
+    artist: "朱名（無原唱レコード）",
     role: "Mix / Mastering",
     hero: true,
-    youtubeUrl: "https://www.youtube.com/watch?v=DAM0I9qtaQg",
+    youtubeUrl: "https://www.youtube.com/watch?v=fsf7nZbeftE",
   },
 
   // ---- 既存作品（foriio に無し／hero 以外） ----
@@ -148,10 +148,10 @@ export const works: Work[] = [
     youtubeUrl: "https://www.youtube.com/watch?v=cGKtsWEbx9k",
   },
   {
-    title: "ただ君に晴れ",
-    artist: "朱名（無原唱レコード）",
+    title: "悪魔の踊り方",
+    artist: "うるみや（クロノヴァ）",
     role: "Mix / Mastering",
-    youtubeUrl: "https://www.youtube.com/watch?v=fsf7nZbeftE",
+    youtubeUrl: "https://www.youtube.com/watch?v=DAM0I9qtaQg",
   },
   {
     title: "High Tide",
