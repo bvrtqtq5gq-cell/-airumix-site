@@ -3,12 +3,12 @@ import DocLayout from "../layouts/DocLayout.astro";
 ---
 
 <DocLayout
-  title="ご依頼フォーム — AiruMix"
-  heading="ご依頼フォーム"
+  title="ご依頼・ご相談フォーム — AiruMix"
+  heading="ご依頼・ご相談フォーム"
   description="AiruMix への歌みた Mix・パラ Mix・レコーディングのご依頼はこちらから。"
 >
   <p class="lede-line">
-    音源がまだなくても構いません。企画の段階からご相談いただけます。
+    音源がなくても構いません。企画の段階からご相談いただけます。
   </p>
 
   <form id="request-form" class="form">
@@ -33,12 +33,12 @@ import DocLayout from "../layouts/DocLayout.astro";
 
     <div class="field">
       <label for="f-deadline">ご希望納期<span class="req">必須</span></label>
-      <input id="f-deadline" type="date" name="deadline" required />
+      <input id="f-deadline" type="date" name="deadline" max="9999-12-31" required />
     </div>
 
     <div class="field">
-      <label for="f-title">曲名<span class="req">必須</span></label>
-      <input id="f-title" type="text" name="title" required />
+      <label for="f-title">曲名</label>
+      <input id="f-title" type="text" name="title" />
     </div>
 
     <div class="field">
