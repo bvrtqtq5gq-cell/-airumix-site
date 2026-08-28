@@ -219,9 +219,10 @@ const firstId = ytid(first.youtubeUrl);
     transition: opacity 0.45s;
   }
 
-  .track-meta {
-    min-width: 0;
-  }
+  /* min-width は既定の auto のまま（＝中身の折り返さない幅を守る）。
+     0 にしていた時期があったが、それだと利用可能な残り幅まで
+     押し縮められてしまい、nowrap にしたタイトル/アーティスト名が
+     箱からはみ出す（見た目上は role と重なって見える）事故になった。 */
 
   .track h1 {
     font-family: var(--mincho);
@@ -235,6 +236,10 @@ const firstId = ytid(first.youtubeUrl);
   }
 
   .track .who {
+    /* h1 と同じ理由。折り返しを許すと、タイトルより長いアーティスト名の
+       ときに .track-meta の幅がタイトル基準のまま決まり、名前だけが
+       その狭い幅の中で折り返されてしまう（実際に発生）。 */
+    white-space: nowrap;
     font-family: var(--sans);
     font-size: 12.5px;
     letter-spacing: 0.06em;
@@ -253,6 +258,16 @@ const firstId = ytid(first.youtubeUrl);
     white-space: nowrap;
     opacity: 0.9;
     margin: 0;
+  }
+
+  /* 幅の狭いスマホでは、アーティスト名が長い作品（例: いるま × すち）だと
+     role とタイトル側の折り返さない幅を両方確保しきれないことがある。
+     role を少し小さくして、その分の余白をタイトル側に譲る。 */
+  @media (max-width: 700px) {
+    .track .role {
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
   }
 
   .track.fade {
