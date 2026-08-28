@@ -82,12 +82,22 @@ import Logo from "./Logo.astro";
        inline-flex で行送りの影響を受けない）より下線の位置が沈んで見える。
        ここでだけ詰めて、文字の下端にそろえる。 */
     line-height: 1.2;
+    position: relative;
     font-family: var(--sans);
     font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ash);
     transition: color 0.25s;
+  }
+
+  /* 見た目の文字サイズは変えず、当たり判定だけ広げる。
+     ::before は絶対配置なので親（<a>）自身の矩形には影響せず、
+     nav-indicator.ts が読む getBoundingClientRect() はそのまま。 */
+  .nav a::before {
+    content: "";
+    position: absolute;
+    inset: -20px -10px;
   }
 
   .nav a:hover {
