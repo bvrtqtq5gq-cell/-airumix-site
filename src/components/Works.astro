@@ -10,6 +10,7 @@ const top = works.slice(0, TOP_COUNT);
   <div class="sec-head" data-reveal>
     <h2><small>Selected Works</small>担当作品</h2>
   </div>
+  {/* /works にあった「— 全 9 点」の要約行は、トップの6件表示では意味を持たないため置かない */}
 
   <div class="grid">
     {top.map((work) => <WorkCard work={work} />)}

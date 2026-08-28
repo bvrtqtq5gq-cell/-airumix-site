@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import BackLink from "../components/BackLink.astro";
 ---
 
 <BaseLayout
@@ -13,12 +14,12 @@ import Footer from "../components/Footer.astro";
   <main class="wrap nf" id="top">
     <p class="label">404</p>
     <h1>ページが<br />見つかりません<em>。</em></h1>
-    <p class="nf-sub">
-      アドレスが変わったか、削除された可能性があります。
-    </p>
+    <p class="prose-sub">アドレスが変わったか、削除された可能性があります。</p>
     <div class="nf-links">
-      <a class="back" href="/">—　トップへ戻る</a>
-      <a class="back" href="/works/">—　担当作品を見る</a>
+      <BackLink href="/">—　トップへ戻る</BackLink>
+      {/* /works/ への導線は Works セクションの「担当作品をさらに見る」だけに
+          絞ってあるので、ここも一覧ページへは直接リンクせず #works へ */}
+      <BackLink href="/#works">—　担当作品を見る</BackLink>
     </div>
   </main>
 
@@ -45,34 +46,10 @@ import Footer from "../components/Footer.astro";
     color: var(--shu);
   }
 
-  .nf-sub {
-    margin: 26px 0 0;
-    font-family: var(--mincho);
-    font-size: 14px;
-    line-height: 2.1;
-    letter-spacing: 0.04em;
-    color: #3a3a42;
-  }
-
   .nf-links {
     display: flex;
     gap: clamp(20px, 4vw, 44px);
     flex-wrap: wrap;
     margin-top: clamp(40px, 6vw, 72px);
-  }
-
-  .back {
-    display: inline-flex;
-    gap: 12px;
-    font-family: var(--mincho);
-    font-size: 14px;
-    letter-spacing: 0.2em;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 4px;
-    transition: gap 0.35s var(--ease);
-  }
-
-  .back:hover {
-    gap: 22px;
   }
 </style>

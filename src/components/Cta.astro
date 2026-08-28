@@ -9,7 +9,7 @@ const FORM_URL = "https://airumix.com/form/";
     <div data-reveal>
       <p class="label">Contact</p>
       <h2>歌の魅力を最大限に<br />引き出すMix を<em>。</em></h2>
-      <p class="cta-sub">企業様・個人ともに受け付けております。お気軽にご相談下さい。</p>
+      <p class="prose-sub cta-sub">企業様・個人ともに受け付けております。お気軽にご相談下さい。</p>
       <div class="contacts">
         <a href="https://x.com/airu_mix">X — @airu_mix</a>
         <a href="mailto:info@airumix.com">info@airumix.com</a>
@@ -46,14 +46,9 @@ const FORM_URL = "https://airumix.com/form/";
     color: var(--shu);
   }
 
+  /* 段落そのものは global.css の .prose-sub。ここでは幅だけ絞る。 */
   .cta-sub {
-    margin: 26px 0 0;
     max-width: 28em;
-    font-family: var(--mincho);
-    font-size: 14px;
-    line-height: 2.1;
-    letter-spacing: 0.04em;
-    color: #3a3a42;
   }
 
   .cta-btn {

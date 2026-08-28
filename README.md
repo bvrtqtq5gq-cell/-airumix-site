@@ -1,43 +1,102 @@
-# Astro Starter Kit: Minimal
+# AiruMix ポートフォリオサイト
 
-```sh
-npm create astro@latest -- --template minimal
+Mix師 AiruMix のポートフォリオサイト。Astro による静的出力（SSR なし）で、
+Cloudflare Workers の静的アセットとして配信する。
+
+デプロイ手順は [DEPLOY.md](./DEPLOY.md) を参照。
+
+## コマンド
+
+```bash
+npm run dev       # 開発サーバー（localhost:4321）
+npm run build     # ./dist に本番ビルド
+npm run preview   # ビルド成果物をローカルで配信して確認
+npx astro check   # 型チェック
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## ページ構成
 
-## 🚀 Project Structure
+`src/pages/` のファイルがそのままルートになる。
 
-Inside of your Astro project, you'll see the following folders and files:
+| パス | ファイル | 内容 |
+|---|---|---|
+| `/` | `index.astro` | ヒーロー・担当作品（上位6件）・実績・料金・依頼導線 |
+| `/works/` | `works.astro` | 担当作品の全件一覧（ロールでの絞り込み付き） |
+| `/terms/` | `terms.astro` | 特定商取引法に基づく表記 |
+| `/notes/` | `notes.astro` | ご依頼に関する留意事項 |
+| `/404.html` | `404.astro` | 存在しないパス用（`wrangler.jsonc` の `not_found_handling` が参照） |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+ヘッダーの Works / Credits / Price / ご依頼 はすべてトップページ内の
+アンカー（`/#works` など）。全件一覧の `/works/` へは、担当作品セクションの
+「担当作品をさらに見る」リンクからのみ行ける導線にしてある。
+
+## データ
+
+`src/data/` に作品・クレジット・取引先の情報を置く。
+
+- **`works.ts`** — 作品の配列。`youtubeUrl` があれば YouTube 埋め込み、
+  無ければ `tmpImage`（暫定画像）を使う。**両方無い／両方ある状態は
+  ビルドを失敗させる**（`works.ts` 末尾のバリデーション）。`hero: true` を
+  付けた作品がトップのスライドショーに出る。
+- **`credits.ts`** — グループ名と所属者名の配列。
+- **`clients.ts`** — 主要取引先名の配列。
+- **`types.ts`** — 上記の型定義。`Role` はユニオン型なので、存在しない
+  ロールを指定すると型チェックで弾かれる。
+
+YouTube の URL が決まったら、対象の作品の `tmpImage` を消して
+`youtubeUrl` を追加するだけでよい。
+
+## スクリプトの分離
+
+`src/lib/` はビルド時のみ実行され、クライアントには送られない。
+`src/scripts/` はクライアントで動くコード。この境界を越えないこと。
+
+- `lib/youtube.ts` — YouTube URL から動画IDとサムネイルURLを組み立てる。
+  ここにある正規表現はビルド時にしか要らないので、クライアントの
+  JS には出さない。
+- `scripts/thumb-fallback.ts` — サムネイルの `maxresdefault.jpg` が
+  存在しない場合に `hqdefault.jpg` へ差し替える。
+- `scripts/hero.ts` — トップのスライドショー。時間管理は
+  `requestAnimationFrame` 1本のみ（`setInterval` と CSS transition を
+  併用しない）。
+- `scripts/lightbox.ts` / `scripts/nav-indicator.ts` / `scripts/cursor.ts` /
+  `scripts/reveal.ts` / `scripts/works-filter.ts` — それぞれ1つのUI機能に対応。
+
+### YouTube 再生はファサード方式
+
+クリックするまで `<iframe>` を生成しない。閉じたら `innerHTML` を
+空にして破棄する（バックグラウンド再生させない）。ページに
+`<Lightbox />` は1つだけ置く。カードは `data-video-id` などの属性を
+持つだけで、モーダル自体は持たない。
+
+## デザイントークン
+
+`src/styles/global.css` の `:root` に集約している。
+
+```css
+--paper   /* 背景 #FFFFFF */
+--ink     /* 本文・見出し #0D0D10 */
+--ash     /* 補助テキスト #6F6F78 */
+--rule    /* ヘアライン #E4E4E9 */
+--quiet   /* セクション背景 #F6F5F3 */
+--shu     /* アクセント（朱色）#C1272D。使う箇所は絞ること */
+
+--sans    /* 英字・小ラベル: Zen Kaku Gothic New */
+--mincho  /* 見出し・本文: Zen Old Mincho */
+
+--header-h    /* ヘッダーの高さ。固定ヘッダー分の padding-top はここを参照する */
+--scroll-pad  /* html { scroll-padding-top } と同じ値。
+                 nav-indicator.ts のスクロール判定もここを参照する。
+                 ズレるとアンカー移動直後だけ判定が1つ手前になる */
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+変数名は `--sans` / `--mincho` / `--shu` が正。`--jp` / `--lat` / `--accent`
+のような別名は使わない（参照ミスでフォントが外れる）。
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## まだ WordPress を指しているもの
 
-Any static assets, like images, can be placed in the `public/` directory.
+- 依頼フォーム（`Cta.astro` の `FORM_URL`）
+- `works.ts` の `tmpImage` が指す暫定サムネイル
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+ドメインを切り替える前に、両方を差し替える必要がある。詳しくは
+[DEPLOY.md](./DEPLOY.md) を参照。

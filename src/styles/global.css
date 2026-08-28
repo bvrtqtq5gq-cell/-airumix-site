@@ -11,6 +11,10 @@
   --rule: #e4e4e9;
   --quiet: #f6f5f3;
   --shu: #c1272d;
+  /* --ink より一段やわらかい本文色。長文の段落（CTA・404・Creditsの
+     名前一覧）で共通して使う。--ink をそのまま使うより主張が弱く、
+     --ash（補助テキスト）よりは濃い。 */
+  --prose: #3a3a42;
 
   --gutter: clamp(20px, 5vw, 84px);
 
@@ -23,6 +27,13 @@
   /* 固定ヘッダーの高さ。ヒーローと下層ページの padding-top が
      この1箇所を参照するので、値が二重管理にならない。 */
   --header-h: 68px;
+
+  /* アンカー移動時にヘッダーへ見出しが隠れないための余白。
+     scroll-padding-top と、ヘッダーの下線インジケーター（nav-indicator.ts）の
+     スクロール判定の基準線が、両方この1つの値を参照する。ここがズレると、
+     アンカーで飛んだ直後だけ、届いたはずのセクションが「まだ手前」と
+     判定されてインジケーターが1つ前の項目に残ってしまう。 */
+  --scroll-pad: 96px;
 }
 
 *,
@@ -35,7 +46,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* 固定ヘッダーに見出しが隠れないための余白 */
-  scroll-padding-top: 96px;
+  scroll-padding-top: var(--scroll-pad);
 }
 
 body {
@@ -162,6 +173,17 @@ button {
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* 見出しの下に置く、明朝の長めの説明文。CTA・404 で使う。
+   幅を絞りたい場合はコンポーネント側で max-width を追加で当てる。 */
+.prose-sub {
+  margin: 26px 0 0;
+  font-family: var(--mincho);
+  font-size: 14px;
+  line-height: 2.1;
+  letter-spacing: 0.04em;
+  color: var(--prose);
 }
 
 /* ---------- スクロール演出 ---------- */

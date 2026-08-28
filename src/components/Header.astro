@@ -1,25 +1,31 @@
 ---
 import Logo from "./Logo.astro";
-
-type Props = {
-  /** /works にいるときだけ Works に aria-current を付ける */
-  current?: "works";
-};
-
-const { current } = Astro.props;
 ---
 
 <header class="masthead">
   <div class="wrap masthead-in">
     <Logo href="/" />
-    <nav class="nav">
-      <a href="/works/" aria-current={current === "works" ? "page" : undefined}>Works</a>
-      <a class="hide-sm" href="/#credits">Credits</a>
-      <a href="/#price">Price</a>
-      <a class="go" href="/#contact">ご依頼</a>
+    {/*
+      ヘッダーの Works はトップページの担当作品セクション（6件）へのアンカー。
+      全件一覧の /works/ ページへは、Works セクション内の
+      「担当作品をさらに見る」リンクからしか行けない導線にしてある。
+
+      data-section は、トップページ内の対応するセクション id。
+      スクロール位置に合わせて下線（.nav-ind）がこの位置へ動く。
+    */}
+    <nav class="nav" id="nav">
+      <a href="/#works" data-section="works">Works</a>
+      <a class="hide-sm" href="/#credits" data-section="credits">Credits</a>
+      <a href="/#price" data-section="price">Price</a>
+      <a class="go" href="/#contact" data-section="contact">ご依頼</a>
+      <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
     </nav>
   </div>
 </header>
+
+<script>
+  import "../scripts/nav-indicator";
+</script>
 
 <style>
   .masthead {
@@ -39,12 +45,43 @@ const { current } = Astro.props;
   }
 
   .nav {
+    position: relative;
     display: flex;
     gap: clamp(16px, 2.6vw, 38px);
     align-items: center;
   }
 
+  /* 見ている（スクロール中の）セクション、またはクリックした項目の下に移動する下線。
+     位置・幅・上下位置は nav-indicator.ts が対象リンク自身の矩形から
+     計算して left/top/width に直接書き込む（サイト内の他の下線リンクと
+     同じく、文字の下端から数px の位置に揃えるため）。 */
+  .nav-ind {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 1.5px;
+    width: 0;
+    background: var(--shu);
+    opacity: 0;
+    transition:
+      left 0.3s var(--ease),
+      top 0.3s var(--ease),
+      width 0.3s var(--ease),
+      opacity 0.25s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-ind {
+      transition: opacity 0.25s;
+    }
+  }
+
   .nav a {
+    /* body の line-height:2 を引きずると、リンクの見た目上の下端より
+       だいぶ下に余白ができ、他の下線リンク（.more/.back など、
+       inline-flex で行送りの影響を受けない）より下線の位置が沈んで見える。
+       ここでだけ詰めて、文字の下端にそろえる。 */
+    line-height: 1.2;
     font-family: var(--sans);
     font-size: 11px;
     letter-spacing: 0.2em;
@@ -53,8 +90,7 @@ const { current } = Astro.props;
     transition: color 0.25s;
   }
 
-  .nav a:hover,
-  .nav a[aria-current] {
+  .nav a:hover {
     color: var(--ink);
   }
 
@@ -64,8 +100,6 @@ const { current } = Astro.props;
     letter-spacing: 0.18em;
     text-transform: none;
     color: var(--ink);
-    border-bottom: 1px solid var(--shu);
-    padding-bottom: 3px;
   }
 
   @media (max-width: 680px) {
