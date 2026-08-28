@@ -162,26 +162,15 @@ DNS は既に Cloudflare 管理下なので、Workers の設定画面
   Works の全作品に実URLの YouTube 動画が入っています
   （`tmpImage` を使っている作品は0件）。
 
-## 依頼フォームを使えるようにする（DNS切替より前に必須）
+## 依頼フォーム（設定済み）
 
-`/form/` はページとしては完成していますが、**送信先の設定がまだ済んでいません。**
-Apps Script の URL を Worker のシークレットとして設定するまでは、
-`/api/contact` が `{ "ok": false, "error": "not_configured" }` を返します。
+`/api/contact` は Apps Script Web App の URL を Cloudflare のシークレットとして
+設定済み（`npx wrangler secret put APPS_SCRIPT_URL`）。書き込み先は既存の
+「Contact」スプレッドシートの `form` タブ（`google-apps-script/form-handler.gs`
+の `SPREADSHEET_ID` / `SHEET_NAME` 参照）。本番での実送信・シート反映まで
+確認済み（2026-08-28）。
 
-手順は [`google-apps-script/README.md`](./google-apps-script/README.md) を参照。
-概要は次の4ステップです。
-
-1. Google スプレッドシートを新規作成
-2. 拡張機能 → Apps Script で `google-apps-script/form-handler.gs` の中身を貼り、
-   通知先メールアドレスを書き換えてウェブアプリとして公開
-3. 発行された URL を Cloudflare のシークレットとして設定
-   ```bash
-   npx wrangler secret put APPS_SCRIPT_URL
-   ```
-4. デプロイし直す
-
-設定が済むまでは、DNS を `airumix.com` へ切り替えないでください
-（WordPress 側のフォームが唯一の受け皿のまま残ります）。
+手順・書き込み先の変更方法は [`google-apps-script/README.md`](./google-apps-script/README.md) 参照。
 
 ### フォーム送信の中継（`/api/contact`）
 
