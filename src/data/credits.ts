@@ -25,7 +25,7 @@ export const credits: CreditGroup[] = [
   },
   { group: "いれいす", members: ["ないこ", "悠佑", "If", "初兎", "りうら", "-hotoke-"] },
   { group: "シクフォニ", members: ["いるま", "すち", "LAN"] },
-  { group: "すたぽら", members: ["如月ゆう"] },
+  { group: "すたぽら", members: ["如月ゆう", "こったろ"] },
   { group: "クロノヴァ", members: ["うるみや", "甘夢れむ"] },
   { group: "無原唱レコード", members: ["朱名"] },
   {
@@ -34,6 +34,6 @@ export const credits: CreditGroup[] = [
   },
   {
     group: "その他",
-    members: ["NEKOZUME", "ハヤシケイ", "ユプシロン", "柘榴", "柊 優花", "おちびちゃん"],
+    members: ["NEKOZUME", "ハヤシケイ", "ユプシロン", "柘榴", "柊 優花", "おちびちゃん", "江戸レナ"],
   },
 ];

@@ -64,8 +64,7 @@ export const works: Work[] = [
     title: "乙女解剖",
     artist: "おちびちゃん",
     role: "Mix / Mastering",
-    tmpImage:
-      "https://airumix.com/wp-content/uploads/2025/10/1d206a942c41ae20c1efeecc1f39254c.png",
+    youtubeUrl: "https://www.youtube.com/watch?v=2FWngR2WmuU",
   },
   {
     title: "星に名前を",
