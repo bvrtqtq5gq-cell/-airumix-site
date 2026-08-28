@@ -1,7 +1,22 @@
 import type { Work } from "./types";
 
-/** hero: true を付けた作品がトップのスライドショーに出る（現在は先頭6件） */
+/**
+ * hero: true を付けた作品がトップのスライドショーに出る。
+ * 順序はここでの並び順（先頭6件が Works.astro の担当作品グリッドにも出る）。
+ *
+ * foriio（https://www.foriio.com/airumix）に掲載されている全作品を反映。
+ * タイトルは YouTube 側の装飾（【】や #タグ、括弧書きの英題）を外し、
+ * 曲名・イベント名だけを残している。演者・担当ユニットは artist 側へ。
+ */
 export const works: Work[] = [
+  // ---- トップのヒーロースライドショー（6件、この順） ----
+  {
+    title: "あやかき 2周年ライブ",
+    artist: "あやかき",
+    role: "Live",
+    hero: true,
+    youtubeUrl: "https://www.youtube.com/watch?v=XHRNhCETm78",
+  },
   {
     title: "ディスコティックナイト",
     artist: "NEKOZUME feat. 雨衣 and 重音テト",
@@ -17,32 +32,33 @@ export const works: Work[] = [
     youtubeUrl: "https://www.youtube.com/watch?v=alYPyLkyyrs",
   },
   {
-    title: "あやかき 2周年ライブ",
-    artist: "あやかき",
-    role: "Live",
-    hero: true,
-    tmpImage: "https://airumix.com/wp-content/uploads/2026/08/maxresdefault-1.jpg",
-  },
-  {
     title: "水無世燐央 ラストライブ",
     artist: "ホロスターズ",
     role: "Live",
     hero: true,
-    tmpImage: "https://airumix.com/wp-content/uploads/2026/08/maxresdefault-3.jpg",
+    youtubeUrl: "https://www.youtube.com/watch?v=J7I2a7XG8Kw",
   },
   {
-    title: "AshAgain",
-    artist: "—",
-    role: "Mix / Mastering",
-    hero: true,
-    tmpImage: "https://airumix.com/wp-content/uploads/2025/08/AshAgain.jpg",
-  },
-  {
-    title: "TotMusic",
+    title: "Tot Musica",
     artist: "こったろ",
     role: "Mix / Mastering",
     hero: true,
-    tmpImage: "https://airumix.com/wp-content/uploads/2025/09/maxresdefault.jpg",
+    youtubeUrl: "https://www.youtube.com/watch?v=p4DwXipANrg",
+  },
+  {
+    title: "悪魔の踊り方",
+    artist: "うるみや（クロノヴァ）",
+    role: "Mix / Mastering",
+    hero: true,
+    youtubeUrl: "https://www.youtube.com/watch?v=DAM0I9qtaQg",
+  },
+
+  // ---- 既存作品（foriio に無し／hero 以外） ----
+  {
+    title: "I sang",
+    artist: "Ash again",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=yCL0hqx4hDk",
   },
   {
     title: "乙女解剖",
@@ -53,17 +69,83 @@ export const works: Work[] = [
   },
   {
     title: "星に名前を",
-    artist: "—",
+    artist: "優莉",
     role: "Rec / Mix / Mastering",
-    tmpImage:
-      "https://airumix.com/wp-content/uploads/2025/08/0defb295c845eff33b68cbcb960d087a.jpg",
+    youtubeUrl: "https://www.youtube.com/watch?v=_RH5KhpT8uM",
+  },
+
+  // ---- foriio から追加（掲載順） ----
+  {
+    title: "きちゃ良〜！3Dの綺沙良と一杯飲んでいかん？",
+    artist: "綺沙良（にじさんじ）",
+    role: "Live",
+    youtubeUrl: "https://www.youtube.com/watch?v=BQY_LRTObfM",
   },
   {
-    title: "悪魔の踊り方",
+    title: "如月アテンション",
+    artist: "伊達つかさ（ゆにふぃ！）",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=yz0RiqGHun0",
+  },
+  {
+    title: "どしたん話聞こか？",
+    artist: "ないこ × S!N",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=jqqNdAdZI3M",
+  },
+  {
+    title: "セレナーデ",
+    artist: "LAN（シクフォニ）",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=jeJMMWZGCqM",
+  },
+  {
+    title: "フェイクダンス",
+    artist: "雨衣 and 重音テト",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=2HRW4aNgx6U",
+  },
+  {
+    title: "ブレインロット",
+    artist: "すち（シクフォニ）",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=soALWnRH-yY",
+  },
+  {
+    title: "一二三",
+    artist: "伊達つかさ（ゆにふぃ！）",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=gPf6dOmG6eI",
+  },
+  {
+    title: "マシュマロ（Rap ver.）",
     artist: "うるみや（クロノヴァ）",
     role: "Mix / Mastering",
-    tmpImage:
-      "https://airumix.com/wp-content/uploads/2025/10/66b742fe00b26a99726f0d559ec3ea8c.png",
+    youtubeUrl: "https://www.youtube.com/watch?v=5ezkel4u8AM",
+  },
+  {
+    title: "Ue Ni Dive",
+    artist: "初兎 × ill.bell",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=QjrK4uFfss4",
+  },
+  {
+    title: "Fairy Tale",
+    artist: "柊 優花 × 柘榴",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=scKyCZkAe-c",
+  },
+  {
+    title: "ねぇねぇ、君はどっちにするの？",
+    artist: "いれいす",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=mOqPatWP3gY",
+  },
+  {
+    title: "夏が朝けるまで",
+    artist: "おちびちゃん",
+    role: "Mix / Mastering",
+    youtubeUrl: "https://www.youtube.com/watch?v=cGKtsWEbx9k",
   },
 ];
 
