@@ -78,10 +78,18 @@ const FORM_URL = "https://airumix.com/form/";
   }
 
   .contacts a {
+    position: relative;
     border-bottom: 1px solid var(--rule);
     transition:
       border-color 0.3s,
       color 0.3s;
+  }
+
+  /* 見た目のサイズは変えず、当たり判定だけ広げる */
+  .contacts a::before {
+    content: "";
+    position: absolute;
+    inset: -16px -10px;
   }
 
   .contacts a:hover {

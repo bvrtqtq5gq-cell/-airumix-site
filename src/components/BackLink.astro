@@ -14,6 +14,7 @@ const { href } = Astro.props;
 
 <style>
   .back {
+    position: relative;
     display: inline-flex;
     gap: 12px;
     font-family: var(--mincho);
@@ -22,6 +23,14 @@ const { href } = Astro.props;
     border-bottom: 1px solid var(--ink);
     padding-bottom: 4px;
     transition: gap 0.35s var(--ease);
+  }
+
+  /* 見た目のサイズは変えず、当たり判定だけ広げる。404 は横に2つ並ぶので、
+     左右は詰めめにして重ならないようにする。 */
+  .back::before {
+    content: "";
+    position: absolute;
+    inset: -16px -8px;
   }
 
   .back:hover {

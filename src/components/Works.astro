@@ -34,6 +34,7 @@ const top = works.slice(0, TOP_COUNT);
   }
 
   .more {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 14px;
@@ -44,6 +45,13 @@ const top = works.slice(0, TOP_COUNT);
     border-bottom: 1px solid var(--ink);
     padding-bottom: 5px;
     transition: gap 0.35s var(--ease);
+  }
+
+  /* 見た目のサイズは変えず、当たり判定だけ広げる */
+  .more::before {
+    content: "";
+    position: absolute;
+    inset: -20px -10px;
   }
 
   .more:hover {

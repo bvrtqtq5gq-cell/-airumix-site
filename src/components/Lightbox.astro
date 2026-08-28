@@ -143,4 +143,11 @@
     color: #fff;
     border-color: #fff;
   }
+
+  /* 見た目のサイズは変えず、当たり判定だけ広げる */
+  .lb-close::before {
+    content: "";
+    position: absolute;
+    inset: -16px -10px;
+  }
 </style>

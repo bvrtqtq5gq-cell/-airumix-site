@@ -25,8 +25,20 @@
     color: var(--ash);
   }
 
+  footer a {
+    position: relative;
+  }
+
   footer a:hover {
     color: var(--ink);
+  }
+
+  /* 見た目のサイズは変えず、当たり判定だけ広げる。特商法／留意事項の
+     2リンクが横に11pxしか離れていないので、左右はごく僅かにとどめる。 */
+  footer a::before {
+    content: "";
+    position: absolute;
+    inset: -14px -3px;
   }
 
   .gap {
