@@ -25,11 +25,11 @@ export const works: Work[] = [
     youtubeUrl: "https://www.youtube.com/watch?v=CrfRliqxuYc",
   },
   {
-    title: "虎視眈々",
-    artist: "いるま × すち（シクフォニ）",
+    title: "セレナーデ",
+    artist: "LAN（シクフォニ）",
     role: "Mix / Mastering",
     hero: true,
-    youtubeUrl: "https://www.youtube.com/watch?v=alYPyLkyyrs",
+    youtubeUrl: "https://www.youtube.com/watch?v=jeJMMWZGCqM",
   },
   {
     title: "水無世燐央 ラストライブ",
@@ -94,10 +94,10 @@ export const works: Work[] = [
     youtubeUrl: "https://www.youtube.com/watch?v=jqqNdAdZI3M",
   },
   {
-    title: "セレナーデ",
-    artist: "LAN（シクフォニ）",
+    title: "虎視眈々",
+    artist: "いるま × すち（シクフォニ）",
     role: "Mix / Mastering",
-    youtubeUrl: "https://www.youtube.com/watch?v=jeJMMWZGCqM",
+    youtubeUrl: "https://www.youtube.com/watch?v=alYPyLkyyrs",
   },
   {
     title: "フェイクダンス",
