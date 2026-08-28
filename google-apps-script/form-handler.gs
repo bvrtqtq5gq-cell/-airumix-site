@@ -1,13 +1,20 @@
 /**
  * AiruMix ご依頼フォームの受信側。
- * このスクリプトは Google スプレッドシートに紐づけて（コンテナバインド
- * スクリプトとして）使う。セットアップ手順は同じフォルダの README.md。
+ * このスクリプト自体はどのスプレッドシートに紐づけて開いても構わない
+ * （書き込み先は下の SPREADSHEET_ID / SHEET_NAME で指定するため）。
+ * セットアップ手順は同じフォルダの README.md。
  */
 
 // 通知メールの宛先。ここだけ書き換える。
 const NOTIFY_EMAIL = "your-address@example.com";
 
+// 書き込み先のスプレッドシート（URL の /d/ と /edit の間の文字列）とシート名。
+const SPREADSHEET_ID = "18tcjqYuJXnu20nCGsWhKv2dmJzoDZhbkLaTNqQQtcwc";
+const SHEET_NAME = "form";
+
 // スプレッドシートの1行目に入れる見出し。この順で列が並ぶ。
+// 既存シートに見出しが既にある場合はそれを尊重し、ここでは上書きしない
+// （下の firstRow チェックが空の場合のみ書き込む）。
 const HEADERS = [
   "送信日時",
   "名前（活動名）",
@@ -19,7 +26,7 @@ const HEADERS = [
 ];
 
 function doPost(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
 
   // 1行目が空、またはヘッダーが古い場合は書き直す
   const firstRow = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];

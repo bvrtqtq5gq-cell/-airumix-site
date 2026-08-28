@@ -66,6 +66,33 @@ APPS_SCRIPT_URL="https://script.google.com/macros/s/xxxxxxxx/exec"
 `/form/` から実際にテスト送信し、スプレッドシートに1行増えること、
 指定したメールアドレスに通知が届くことを確認してください。
 
+## 書き込み先シートを変更したいとき
+
+`form-handler.gs` 冒頭の `SPREADSHEET_ID` / `SHEET_NAME` を書き換えれば、
+このスクリプトがどのスプレッドシート・どのシート（タブ）に紐づいているかに
+関わらず、指定した先へ書き込める（`SpreadsheetApp.openById()` で明示的に開くため）。
+
+```js
+const SPREADSHEET_ID = "18tcjqYuJXnu20nCGsWhKv2dmJzoDZhbkLaTNqQQtcwc"; // URLの /d/ と /edit の間
+const SHEET_NAME = "form"; // シート下部のタブ名
+```
+
+現状は本番用の既存スプレッドシート（`Contact` の `form` タブ、列は
+`date / your-name / your-address / your-deadline / your-title / your-url /
+your-message` の順）に合わせてある。この並びは `doPost` が組み立てる
+`row` 配列の順（送信日時→名前→連絡先→納期→曲名→音源URL→要望）と
+一致させてあるので、既存の見出し・データ双方に影響しない。
+
+**このコードを反映させるには、貼り替えて保存するだけでは足りない。**
+右上の **デプロイ → デプロイを管理** から、鉛筆アイコンで既存のデプロイを
+編集し、バージョンを「新バージョン」にして「デプロイ」を押す（URL は
+変わらないので `wrangler secret` の再設定は不要）。
+
+**権限の注意**：Web App は「次のユーザーとして実行：自分」で動くため、
+書き込み先スプレッドシートに対して、このスクリプトを所有する Google
+アカウントが編集権限を持っている必要がある。書き込み先が別アカウント
+所有の場合は、そのアカウントを編集者として共有してもらうこと。
+
 ## 仕組み・制約
 
 - ブラウザは同一オリジンの `/api/contact` に送信する。そこを受ける
