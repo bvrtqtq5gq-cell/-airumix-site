@@ -4,9 +4,8 @@
  */
 
 const fine = matchMedia("(hover:hover) and (pointer:fine)");
-const reduced = matchMedia("(prefers-reduced-motion:reduce)");
 
-if (fine.matches && !reduced.matches) {
+if (fine.matches) {
   const ring = document.getElementById("cur");
   const dot = document.getElementById("curdot");
 

@@ -29,9 +29,6 @@ function init({ stage, rail, track, hit }: Parts): void {
 
   const total = slides.length;
 
-  // 動きを減らす設定では自動送りを回さない。閲覧はインジケーターから。
-  const autoAdvance = !matchMedia("(prefers-reduced-motion:reduce)").matches;
-
   let cur = 0;
   let elapsed = 0;
   let fadeTimer: number | undefined;
@@ -104,7 +101,6 @@ function init({ stage, rail, track, hit }: Parts): void {
 
   function paused(): boolean {
     return (
-      !autoAdvance ||
       document.hidden ||
       stage.classList.contains("playing") ||
       document.getElementById("lb")?.classList.contains("open") === true ||
