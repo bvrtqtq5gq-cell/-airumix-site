@@ -7,9 +7,13 @@ type Props = {
   description?: string;
   /** public/ 起点のパス。既定は現行サイトから流用した OGP 画像 */
   ogImage?: string;
+  /** そのページの LCP 候補画像（ヒーローの1枚目など）。指定すると
+   *  <head> で先読みし、HTMLパーサーが <img> に辿り着くのを待たずに
+   *  取得を始める。表示される画像自体は変わらない。 */
+  preloadImage?: string;
 };
 
-const { title, description, ogImage = "/ogp.png" } = Astro.props;
+const { title, description, ogImage = "/ogp.png", preloadImage } = Astro.props;
 
 // og:image / og:url は絶対URLでないとクローラが解決できない
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -37,6 +41,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 
     {/* サムネイルは i.ytimg.com 直参照なので先に繋いでおく */}
     <link rel="preconnect" href="https://i.ytimg.com" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AiruMix" />
