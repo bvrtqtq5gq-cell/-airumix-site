@@ -87,6 +87,11 @@ import Mark from "../assets/icon.svg";
     }
     .bio-name {
       margin: 0;
+      /* .bio-id の text-align:left を引きずると、英語表記の行
+         （display:block の span）が箱の中で左に寄って見える。
+         箱の幅は「アイル」の描画幅ぴったりに縮んでいるため、
+         日本語側は気づきにくいが実際は左揃えのまま。 */
+      text-align: center;
     }
     .lede {
       text-align: center;
