@@ -45,11 +45,20 @@ const NOTIFY_EMAIL = "your-address@example.com";
 
 ## 4. サイト側に URL を設定
 
-[`src/config/form.ts`](../src/config/form.ts) の `FORM_ENDPOINT` を、
-コピーした URL に書き換えて、ビルド・デプロイし直してください。
+コピーした URL は、クライアントに見える設定ファイルではなく
+Cloudflare Worker のシークレットとして設定します（詳細は
+[`../DEPLOY.md`](../DEPLOY.md) の「依頼フォームを使えるようにする」参照）。
 
-```ts
-export const FORM_ENDPOINT = "https://script.google.com/macros/s/xxxxxxxx/exec";
+```bash
+npx wrangler secret put APPS_SCRIPT_URL
+```
+
+実行するとプロンプトが出るので、コピーした URL を貼り付けます。
+ローカルの `npx wrangler dev` で確認したい場合は、プロジェクト直下に
+`.dev.vars`（git 管理外）を作り、同じ形式で書いてください。
+
+```
+APPS_SCRIPT_URL="https://script.google.com/macros/s/xxxxxxxx/exec"
 ```
 
 ## 5. 動作確認
@@ -59,13 +68,12 @@ export const FORM_ENDPOINT = "https://script.google.com/macros/s/xxxxxxxx/exec";
 
 ## 仕組み・制約
 
-- フォームは `fetch` で Web App の URL に直接送信する。ブラウザからの
-  クロスオリジン送信になるため `mode: "no-cors"` で送っており、
-  **送信が成功したかどうかをブラウザ側からは正確には確認できない**
-  （Google Apps Script のレスポンスに CORS ヘッダーが無いため）。
-  そのため画面上は「エラーが起きない限り送信完了」という扱いにしている。
-  必須項目の入力チェックはブラウザ側（HTML標準のフォームバリデーション）
-  で行うので、空欄のまま送られることはない。
+- ブラウザは同一オリジンの `/api/contact` に送信する。そこを受ける
+  Cloudflare Worker（[`../src/worker/index.ts`](../src/worker/index.ts)）が
+  サーバー間で Web App の URL へ中継するので、ブラウザ側の CORS 制約を
+  受けず、**Apps Script の実際のレスポンス（成功/失敗）をそのまま
+  画面に反映できる**。必須項目の入力チェックはブラウザ側（HTML標準の
+  フォームバリデーション）で行うので、空欄のまま送られることはない。
 - スパム対策として、画面には見えない `website` という項目を1つ仕込んで
   ある。人間には見えないのでまず埋まらないが、ボットが機械的に全項目を
   埋めて送ってきた場合はここで弾かれ、シートにもメールにも残らない

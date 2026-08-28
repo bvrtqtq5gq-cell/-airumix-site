@@ -8,10 +8,12 @@ Cloudflare Workers の静的アセットとして配信する。
 ## コマンド
 
 ```bash
-npm run dev       # 開発サーバー（localhost:4321）
-npm run build     # ./dist に本番ビルド
-npm run preview   # ビルド成果物をローカルで配信して確認
-npx astro check   # 型チェック
+npm run dev          # 開発サーバー（localhost:4321）
+npm run build        # ./dist に本番ビルド
+npm run preview      # ビルド成果物をローカルで配信して確認
+npx astro check      # 型チェック（初回は先に wrangler types が必要）
+npx wrangler types    # Worker の env 型を生成（wrangler.jsonc 変更後は再実行）
+npx wrangler dev      # /api/contact も含めて Workers の挙動をローカル確認
 ```
 
 ## ページ構成
@@ -96,8 +98,10 @@ YouTube の URL が決まったら、対象の作品の `tmpImage` を消して
 
 ## 依頼フォーム
 
-`/form/` はページとして自前で持っている。送信先は Google スプレッドシート
-（Apps Script の Web App）で、`src/config/form.ts` の `FORM_ENDPOINT` に
-そのURLを設定するまでは送信できない。セットアップ手順は
+`/form/` はページとして自前で持っている。ブラウザは同一オリジンの
+`/api/contact` に POST し、`src/worker/index.ts`（Cloudflare Worker）が
+Google スプレッドシート（Apps Script の Web App）へサーバー間で中継する。
+Apps Script の URL は Worker のシークレット `APPS_SCRIPT_URL` として設定する
+（クライアントに見える設定ファイルには置かない）。セットアップ手順は
 [`google-apps-script/README.md`](./google-apps-script/README.md)、
 デプロイ前の必須確認は [DEPLOY.md](./DEPLOY.md) を参照。

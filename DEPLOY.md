@@ -1,7 +1,10 @@
 # デプロイ手順（Cloudflare Workers / Static Assets）
 
 Astro の静的出力（`dist`）を Workers の静的アセットとして配信します。
-SSR は使わないので Worker スクリプト（`main`）は置いていません。
+ページ自体に SSR は使いません。ただし依頼フォームの送信（`/api/contact`）
+だけは、Google Apps Script への中継のために小さな Worker スクリプト
+（`main`）が動きます。それ以外のパスは Worker を経由せず、静的アセットが
+直接返ります（`assets.run_worker_first` で `/api/*` だけ Worker に絞っている）。
 
 Pages ではなく Workers を使っています。管理画面に Pages の作成画面が出ない場合でも、
 Workers Static Assets なら CLI から完結します。
@@ -111,10 +114,11 @@ DNS は既に Cloudflare 管理下なので、Workers の設定画面
 |---|---|---|
 | `name` | `airumix-site` | Worker 名。`*.workers.dev` のサブドメインになる |
 | `compatibility_date` | `2026-08-27` | 動作基準日。上げると挙動が変わり得るので触らない |
+| `main` | `src/worker/index.ts` | `/api/contact` の中継だけを行う Worker スクリプト |
 | `assets.directory` | `./dist` | 配信するディレクトリ |
+| `assets.binding` | `ASSETS` | Worker スクリプトから静的アセットを返すための binding 名 |
 | `assets.not_found_handling` | `404-page` | 未知のパスで `dist/404.html` を返す |
-
-`main` は指定していません。Worker スクリプトなしのアセット専用構成です。
+| `assets.run_worker_first` | `["/api/*"]` | `/api/*` だけ Worker に通す。他は Asset Worker が直接返す |
 
 `not_found_handling` を `single-page-application` にすると、存在しないパスでも
 `index.html` を 200 で返してしまいます。複数ページの静的サイトでは誤りなので、
@@ -147,6 +151,8 @@ DNS は既に Cloudflare 管理下なので、Workers の設定画面
 | `/_astro/*.css` | `public, max-age=31536000, immutable` |
 | `/`（HTML） | `public, max-age=0, must-revalidate` |
 | `wrangler deploy --dry-run` | 成功（dist から 22 エントリ） |
+| `/api/contact`（POST, シークレット未設定） | `{"ok":false,"error":"not_configured"}` (500) |
+| `/api/contact`（POST, ダミーURLへ中継） | 実際に相手先へ届き、実レスポンスを判定して返す（実測確認済み） |
 
 ---
 
@@ -159,19 +165,39 @@ DNS は既に Cloudflare 管理下なので、Workers の設定画面
 ## 依頼フォームを使えるようにする（DNS切替より前に必須）
 
 `/form/` はページとしては完成していますが、**送信先の設定がまだ済んでいません。**
-`src/config/form.ts` の `FORM_ENDPOINT` がプレースホルダーのままだと、
-フォーム自体は表示されるものの送信時にエラーになります。
+Apps Script の URL を Worker のシークレットとして設定するまでは、
+`/api/contact` が `{ "ok": false, "error": "not_configured" }` を返します。
 
 手順は [`google-apps-script/README.md`](./google-apps-script/README.md) を参照。
-概要は次の3ステップです。
+概要は次の4ステップです。
 
 1. Google スプレッドシートを新規作成
 2. 拡張機能 → Apps Script で `google-apps-script/form-handler.gs` の中身を貼り、
    通知先メールアドレスを書き換えてウェブアプリとして公開
-3. 発行された URL を `src/config/form.ts` の `FORM_ENDPOINT` に設定してデプロイ
+3. 発行された URL を Cloudflare のシークレットとして設定
+   ```bash
+   npx wrangler secret put APPS_SCRIPT_URL
+   ```
+4. デプロイし直す
 
 設定が済むまでは、DNS を `airumix.com` へ切り替えないでください
 （WordPress 側のフォームが唯一の受け皿のまま残ります）。
+
+### フォーム送信の中継（`/api/contact`）
+
+ブラウザは同一オリジンの `/api/contact` に POST する。そこを受ける
+`src/worker/index.ts` が Apps Script の Web App へサーバー間で中継し、
+実際のレスポンス（成功/失敗）をそのままブラウザへ返す。ブラウザから
+Apps Script へ直接送っていた旧方式（`mode: "no-cors"`）は廃止した
+—— クロスオリジンの opaque response のせいで送信結果を正確に
+確認できなかったため。
+
+ローカルで `npx wrangler dev` を使う場合は `.dev.vars`（git 管理外）に
+同じ形式でシークレットを書けば、ローカルでも中継を試せる。
+
+```
+APPS_SCRIPT_URL="https://script.google.com/macros/s/xxxxxxxx/exec"
+```
 
 ## GitHub
 

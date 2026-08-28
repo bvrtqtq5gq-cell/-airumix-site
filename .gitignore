@@ -9,6 +9,10 @@ node_modules/
 # wrangler のローカル状態・一時ファイル
 .wrangler/
 
+# wrangler types が生成する型定義（サイズが大きいのでコミットしない。
+# wrangler.jsonc の binding を変えたら `npx wrangler types` で再生成する）
+worker-configuration.d.ts
+
 # logs
 npm-debug.log*
 yarn-debug.log*
@@ -21,6 +25,9 @@ pnpm-debug.log*
 .env.production
 .env.*
 !.env.example
+
+# wrangler のローカル環境変数（Apps Script の URL など。secret 相当）
+.dev.vars
 
 # macOS-specific files
 .DS_Store
