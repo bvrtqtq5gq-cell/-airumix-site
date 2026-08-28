@@ -152,12 +152,26 @@ DNS は既に Cloudflare 管理下なので、Workers の設定画面
 
 ## まだ WordPress を指しているもの
 
-- **依頼フォーム** — `https://airumix.com/form/`（絶対URL）。
-  DNS を切り替えると WordPress が消えるため、**フォーム移行はドメイン切替より前に
-  済ませる必要があります。**
-- **Works の暫定サムネイル7件** — `airumix.com/wp-content/...` を直参照しています。
-  こちらも同様に、DNS 切替前に YouTube URL へ差し替えるか、
-  画像をリポジトリへ取り込む必要があります。
+- 現時点ではありません。依頼フォームは `/form/` として自前で持ち、
+  Works の全作品に実URLの YouTube 動画が入っています
+  （`tmpImage` を使っている作品は0件）。
+
+## 依頼フォームを使えるようにする（DNS切替より前に必須）
+
+`/form/` はページとしては完成していますが、**送信先の設定がまだ済んでいません。**
+`src/config/form.ts` の `FORM_ENDPOINT` がプレースホルダーのままだと、
+フォーム自体は表示されるものの送信時にエラーになります。
+
+手順は [`google-apps-script/README.md`](./google-apps-script/README.md) を参照。
+概要は次の3ステップです。
+
+1. Google スプレッドシートを新規作成
+2. 拡張機能 → Apps Script で `google-apps-script/form-handler.gs` の中身を貼り、
+   通知先メールアドレスを書き換えてウェブアプリとして公開
+3. 発行された URL を `src/config/form.ts` の `FORM_ENDPOINT` に設定してデプロイ
+
+設定が済むまでは、DNS を `airumix.com` へ切り替えないでください
+（WordPress 側のフォームが唯一の受け皿のまま残ります）。
 
 ## GitHub
 

@@ -22,6 +22,7 @@ npx astro check   # 型チェック
 |---|---|---|
 | `/` | `index.astro` | ヒーロー・担当作品（上位6件）・実績・料金・依頼導線 |
 | `/works/` | `works.astro` | 担当作品の全件一覧（ロールでの絞り込み付き） |
+| `/form/` | `form.astro` | ご依頼フォーム（送信先は Google スプレッドシート） |
 | `/terms/` | `terms.astro` | 特定商取引法に基づく表記 |
 | `/notes/` | `notes.astro` | ご依頼に関する留意事項 |
 | `/404.html` | `404.astro` | 存在しないパス用（`wrangler.jsonc` の `not_found_handling` が参照） |
@@ -93,10 +94,10 @@ YouTube の URL が決まったら、対象の作品の `tmpImage` を消して
 変数名は `--sans` / `--mincho` / `--shu` が正。`--jp` / `--lat` / `--accent`
 のような別名は使わない（参照ミスでフォントが外れる）。
 
-## まだ WordPress を指しているもの
+## 依頼フォーム
 
-- 依頼フォーム（`Cta.astro` の `FORM_URL`）
-- `works.ts` の `tmpImage` が指す暫定サムネイル
-
-ドメインを切り替える前に、両方を差し替える必要がある。詳しくは
-[DEPLOY.md](./DEPLOY.md) を参照。
+`/form/` はページとして自前で持っている。送信先は Google スプレッドシート
+（Apps Script の Web App）で、`src/config/form.ts` の `FORM_ENDPOINT` に
+そのURLを設定するまでは送信できない。セットアップ手順は
+[`google-apps-script/README.md`](./google-apps-script/README.md)、
+デプロイ前の必須確認は [DEPLOY.md](./DEPLOY.md) を参照。

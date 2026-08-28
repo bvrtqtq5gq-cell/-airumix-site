@@ -1,0 +1,210 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+---
+
+<DocLayout
+  title="ご依頼フォーム — AiruMix"
+  heading="ご依頼フォーム"
+  description="AiruMix への歌みた Mix・パラ Mix・レコーディングのご依頼はこちらから。"
+>
+  <p class="lede-line">
+    音源がまだなくても構いません。企画の段階からご相談いただけます。
+  </p>
+
+  <form id="request-form" class="form">
+    {/* ハニーポット。人間には見えない・触れない欄。ボットが機械的に
+        全項目を埋めて送ってきたときだけここが埋まる。 */}
+    <div class="hp" aria-hidden="true">
+      <label>
+        ウェブサイト
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="f-name">名前（活動名）<span class="req">必須</span></label>
+      <input id="f-name" type="text" name="name" required autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label for="f-contact">連絡先（𝕏ID or Email）<span class="req">必須</span></label>
+      <input id="f-contact" type="text" name="contact" required />
+    </div>
+
+    <div class="field">
+      <label for="f-deadline">ご希望納期<span class="req">必須</span></label>
+      <input id="f-deadline" type="date" name="deadline" required />
+    </div>
+
+    <div class="field">
+      <label for="f-title">曲名<span class="req">必須</span></label>
+      <input id="f-title" type="text" name="title" required />
+    </div>
+
+    <div class="field">
+      <label for="f-source">録音済み音源（ギガファイル便等）</label>
+      <input id="f-source" type="url" name="source" placeholder="https://gigafile.nu/" />
+    </div>
+
+    <div class="field">
+      <label for="f-message">その他要望等</label>
+      <textarea id="f-message" name="message" rows="5"></textarea>
+    </div>
+
+    <label class="agree">
+      <input type="checkbox" name="agree" required />
+      <span>
+        <a href="/notes/" target="_blank" rel="noreferrer">ご依頼に関する留意事項</a>
+        に同意する<span class="req">必須</span>
+      </span>
+    </label>
+
+    <div class="submit-row">
+      <button type="submit" class="submit-btn">送信</button>
+      <p id="form-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <script>
+    import "../scripts/form";
+  </script>
+</DocLayout>
+
+<style>
+  .lede-line {
+    font-family: var(--mincho);
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: #3a3a42;
+    margin: 0 0 clamp(40px, 6vw, 64px);
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    left: -9999px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field + .field {
+    margin-top: 28px;
+  }
+
+  .field label {
+    font-family: var(--mincho);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--ash);
+  }
+
+  .req {
+    display: inline-block;
+    margin-left: 6px;
+    font-family: var(--sans);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: var(--shu);
+    vertical-align: middle;
+  }
+
+  .field input,
+  .field textarea {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 2px;
+    transition: border-color 0.25s;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--shu);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 6em;
+    line-height: 1.8;
+  }
+
+  .agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 40px;
+    font-family: var(--mincho);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .agree input {
+    margin-top: 4px;
+    accent-color: var(--shu);
+    flex: none;
+  }
+
+  .agree a {
+    border-bottom: 1px solid var(--shu);
+    color: var(--ink);
+  }
+
+  .submit-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: clamp(40px, 6vw, 64px);
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ink);
+    color: #fff;
+    padding: 16px 40px;
+    font-family: var(--mincho);
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    transition: background 0.3s;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    background: var(--shu);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .status {
+    margin: 0;
+    font-family: var(--mincho);
+    font-size: 13px;
+    color: var(--ash);
+  }
+
+  .status[data-state="error"] {
+    color: var(--shu);
+  }
+
+  .status[data-state="success"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>
