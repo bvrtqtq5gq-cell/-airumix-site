@@ -69,6 +69,10 @@ function init({ stage, rail, track, hit }: Parts): void {
     hydrate((i + 1) % total); // 先読みは1枚先まで
 
     slides.forEach((s, n) => s.classList.toggle("on", n === i));
+    // .zoom は SSR 時点でどのスライドにも付けていない。ここで毎回 add する
+    // ことで、初回表示のスライド0も含めて必ず scale(1) からの変化として
+    // トランジションが発火する（詳しくは .slide img のコメント）。
+    slides.forEach((s, n) => s.classList.toggle("zoom", n === i));
     dots.forEach((d, n) => d.setAttribute("aria-current", n === i ? "true" : "false"));
     paintBars(0);
 
