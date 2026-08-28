@@ -55,7 +55,7 @@ export const works: Work[] = [
 
   // ---- 既存作品（foriio に無し／hero 以外） ----
   {
-    title: "I sang",
+    title: "Ash again",
     artist: "透唄あずさ",
     role: "Mix / Mastering",
     youtubeUrl: "https://www.youtube.com/watch?v=yCL0hqx4hDk",
@@ -118,7 +118,7 @@ export const works: Work[] = [
     youtubeUrl: "https://www.youtube.com/watch?v=gPf6dOmG6eI",
   },
   {
-    title: "マシュマロ（Rap ver.）",
+    title: "マシュマロ",
     artist: "うるみや（クロノヴァ）",
     role: "Mix / Mastering",
     youtubeUrl: "https://www.youtube.com/watch?v=5ezkel4u8AM",
