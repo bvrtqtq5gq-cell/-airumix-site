@@ -34,11 +34,6 @@ if (nav instanceof HTMLElement && ind instanceof HTMLElement) {
     ind!.style.opacity = "1";
   }
 
-  // クリックした瞬間に先に動かす。スクロールが追いつく前のフィードバック。
-  for (const link of links) {
-    link.addEventListener("click", () => moveTo(link));
-  }
-
   const sections = links
     .map((link) => {
       const id = link.dataset.section;
@@ -50,7 +45,18 @@ if (nav instanceof HTMLElement && ind instanceof HTMLElement) {
   if (sections.length > 0) {
     const last = sections[sections.length - 1];
 
+    /* クリックしてから html{scroll-behavior:smooth} によるスクロールが
+       着地するまでの間、scroll イベントで毎フレーム再計算していると、
+       通過するセクションを順番に拾ってインジケーターが暴れる
+       （Credits へ飛んだのに一瞬 Works や Price を経由して見える）。
+       着地するまでスクロール連動の再計算を止め、クリック側が置いた
+       位置をそのまま保つ。 */
+    let suppressed = false;
+    let fallbackTimer: number | undefined;
+
     function updateFromScroll(): void {
+      if (suppressed) return;
+
       // ページ最下部まで来たら最後のリンクを強制的に current にする。
       // CTA + フッターの高さがビューポートより短いと、後述の「画面の
       // 35% ラインを通過したら」という条件だけでは、そもそも一番下の
@@ -77,6 +83,25 @@ if (nav instanceof HTMLElement && ind instanceof HTMLElement) {
       moveTo(active);
     }
 
+    function endSuppress(): void {
+      suppressed = false;
+      clearTimeout(fallbackTimer);
+      updateFromScroll();
+    }
+
+    // 'scrollend' 非対応ブラウザ向けの保険。スクロール距離が長くても
+    // 収まる長さにしておく（着地が先に来れば scrollend 側が先に効く）。
+    addEventListener("scrollend", endSuppress, { passive: true });
+
+    for (const link of links) {
+      link.addEventListener("click", () => {
+        moveTo(link);
+        suppressed = true;
+        clearTimeout(fallbackTimer);
+        fallbackTimer = window.setTimeout(endSuppress, 1200);
+      });
+    }
+
     let ticking = false;
     addEventListener(
       "scroll",
@@ -92,5 +117,11 @@ if (nav instanceof HTMLElement && ind instanceof HTMLElement) {
     );
     addEventListener("resize", updateFromScroll);
     updateFromScroll();
+  } else {
+    // 対応するセクションが無いページでは、クリックしても
+    // スクロールで上書きされる相手がいないのでそのまま動かすだけでよい。
+    for (const link of links) {
+      link.addEventListener("click", () => moveTo(link));
+    }
   }
 }
