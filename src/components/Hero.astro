@@ -6,6 +6,11 @@ import { ytid } from "../lib/youtube";
 
 const first = heroWorks[0];
 const firstId = ytid(first.youtubeUrl);
+
+// モバイル幅では "Mix / Mastering" のような役割表記が長すぎて
+// アーティスト名と幅を取り合ってしまうため、スラッシュ以前だけの
+// 短縮版も併せて用意する（"Live" のようにスラッシュが無い場合はそのまま）。
+const shortRole = (role: string) => role.split(" / ")[0];
 ---
 
 <section class="wrap hero" id="hero">
@@ -28,6 +33,7 @@ const firstId = ytid(first.youtubeUrl);
           data-title={w.title}
           data-artist={w.artist}
           data-role={w.role}
+          data-role-short={shortRole(w.role)}
           data-video-id={ytid(w.youtubeUrl)}
         >
           <Thumb
@@ -59,7 +65,10 @@ const firstId = ytid(first.youtubeUrl);
         <h1 id="t-title">{first.title}</h1>
         <p class="who" id="t-who">{first.artist}</p>
       </div>
-      <p class="role" id="t-role">{first.role}</p>
+      <p class="role" id="t-role">
+        <span class="role-full">{first.role}</span>
+        <span class="role-short">{shortRole(first.role)}</span>
+      </p>
     </div>
   </div>
 
@@ -260,13 +269,20 @@ const firstId = ytid(first.youtubeUrl);
     margin: 0;
   }
 
-  /* 幅の狭いスマホでは、アーティスト名が長い作品（例: いるま × すち）だと
-     role とタイトル側の折り返さない幅を両方確保しきれないことがある。
-     role を少し小さくして、その分の余白をタイトル側に譲る。 */
+  /* "Mix / Mastering" のような表記は、スマホ幅だとアーティスト名との
+     幅の奪い合いになりやすいので、スラッシュ以前だけの短縮版に
+     差し替える（"Mastering" を落として "Mix" だけにする、など）。
+     "Live" のようにスラッシュが無いものは短縮版も同じ文字列。 */
+  .role-short {
+    display: none;
+  }
+
   @media (max-width: 700px) {
-    .track .role {
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
+    .role-full {
+      display: none;
+    }
+    .role-short {
+      display: inline;
     }
   }
 

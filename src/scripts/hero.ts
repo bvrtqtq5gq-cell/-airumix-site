@@ -24,7 +24,8 @@ function init({ stage, rail, track, hit }: Parts): void {
   const bars = dots.map((d) => d.querySelector("i")).filter((i): i is HTMLElement => i !== null);
   const tTitle = document.getElementById("t-title");
   const tWho = document.getElementById("t-who");
-  const tRole = document.getElementById("t-role");
+  const tRoleFull = document.querySelector("#t-role .role-full");
+  const tRoleShort = document.querySelector("#t-role .role-short");
 
   const total = slides.length;
 
@@ -85,7 +86,8 @@ function init({ stage, rail, track, hit }: Parts): void {
     fadeTimer = window.setTimeout(() => {
       if (tTitle) tTitle.textContent = title;
       if (tWho) tWho.textContent = slide.dataset.artist ?? "";
-      if (tRole) tRole.textContent = slide.dataset.role ?? "";
+      if (tRoleFull) tRoleFull.textContent = slide.dataset.role ?? "";
+      if (tRoleShort) tRoleShort.textContent = slide.dataset.roleShort ?? "";
       track.classList.remove("fade");
     }, FADE);
 
