@@ -12,7 +12,7 @@ export const works: Work[] = [
   // ---- トップのヒーロースライドショー（6件、この順） ----
   {
     title: "あやかき 2周年ライブ",
-    artist: "あやかき",
+    artist: "いずれ菖蒲か杜若（にじさんじ）",
     role: "Live",
     hero: true,
     youtubeUrl: "https://www.youtube.com/watch?v=XHRNhCETm78",
@@ -33,14 +33,14 @@ export const works: Work[] = [
   },
   {
     title: "水無世燐央 ラストライブ",
-    artist: "ホロスターズ",
+    artist: "水無世燐央（ホロスターズ）",
     role: "Live",
     hero: true,
     youtubeUrl: "https://www.youtube.com/watch?v=J7I2a7XG8Kw",
   },
   {
     title: "Tot Musica",
-    artist: "こったろ",
+    artist: "こったろ（すたぽら）",
     role: "Mix / Mastering",
     hero: true,
     youtubeUrl: "https://www.youtube.com/watch?v=p4DwXipANrg",
