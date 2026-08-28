@@ -20,6 +20,19 @@ const top = works.slice(0, TOP_COUNT);
 </section>
 
 <style>
+  /* スマホ幅では6件だと縦に長くなりすぎるので3件だけ見せる。
+     works配列自体は6件のまま切り出しておき、CSSで隠すだけにする
+     （「もっと見る」の導線が /works にすべて揃っているので、
+     隠した3件を別途読み込み直す必要はない）。 */
+  @media (max-width: 580px) {
+    /* 子要素（WorkCard.astro の <article>）は別コンポーネントの
+       スコープ属性しか持たないため、:global() を付けないと
+       セレクタが一つもマッチしない。 */
+    .grid > :global(:nth-child(n + 4)) {
+      display: none;
+    }
+  }
+
   .more {
     display: inline-flex;
     align-items: center;
