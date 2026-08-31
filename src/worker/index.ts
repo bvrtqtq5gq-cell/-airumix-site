@@ -17,6 +17,12 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    // www は正規URL（canonical, airumix.com）へ301で寄せる。
+    if (url.hostname === "www.airumix.com") {
+      url.hostname = "airumix.com";
+      return Response.redirect(url.href, 301);
+    }
+
     if (url.pathname === "/api/contact" && request.method === "POST") {
       return handleContact(request, env);
     }
