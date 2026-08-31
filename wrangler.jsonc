@@ -3,6 +3,15 @@
   "name": "airumix-site",
   "compatibility_date": "2026-08-27",
 
+  // airumix.com を独自ドメインとしてこの Worker に割り当てる。
+  // DNS は既に Cloudflare 管理下にあるため、デプロイ時に必要な
+  // レコードが自動で構成される。
+  "routes": [{ "pattern": "airumix.com", "custom_domain": true }],
+
+  // カスタムドメインを追加すると workers_dev は既定で無効化されるため、
+  // 動作確認用の *.workers.dev URL を明示的に残す。
+  "workers_dev": true,
+
   // フォーム送信（/api/contact）だけ Worker で中継し、Apps Script の
   // レスポンスを実際に読めるようにする（no-cors の不透明レスポンス回避）。
   // それ以外は静的アセットのみ。
