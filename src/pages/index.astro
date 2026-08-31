@@ -18,6 +18,27 @@ const first = heroWorks[0];
 const firstId = ytid(first.youtubeUrl);
 const heroImage = firstId ? maxres(firstId) : first.tmpImage;
 const heroImageSrcset = firstId ? heroSrcset(firstId) : undefined;
+
+// 検索エンジン向けの構造化データ。料金は Price.astro の現行値と手動で
+// 揃えている（自動連携はしていないので、料金表を変えたらここも直す）。
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "AiruMix",
+  url: "https://airumix.com/",
+  image: "https://airumix.com/ogp.png",
+  description:
+    "歌い手・VTuber を中心に、Mixing / Recording Engineer として活動。歌ってみた Mix、パラ Mix、レコーディングまで承ります。",
+  email: "info@airumix.com",
+  sameAs: ["https://x.com/airu_mix"],
+  areaServed: "JP",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Tokyo",
+    addressCountry: "JP",
+  },
+  priceRange: "¥4,000〜¥50,000",
+};
 ---
 
 <BaseLayout
@@ -27,6 +48,8 @@ const heroImageSrcset = firstId ? heroSrcset(firstId) : undefined;
   preloadImageSrcset={heroImageSrcset}
   preloadImageSizes={heroImageSrcset ? HERO_SIZES : undefined}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+
   <Header />
 
   <main id="top">

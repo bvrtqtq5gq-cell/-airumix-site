@@ -91,6 +91,21 @@ button {
 
 /* ---------- 横断ユーティリティ ---------- */
 
+/* 見た目には出さないが、スクリーンリーダーや検索エンジンには読ませたい
+   要素用（例：ヒーローの実質的な h1）。display:none だと読み上げも
+   スキップされるため、視覚的にだけ隠す標準的な手法を使う。 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .wrap {
   padding-inline: var(--gutter);
   max-width: 1440px;

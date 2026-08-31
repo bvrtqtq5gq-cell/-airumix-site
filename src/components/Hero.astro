@@ -14,6 +14,12 @@ const shortRole = (role: string) => role.split(" / ")[0];
 ---
 
 <section class="wrap hero" id="hero">
+  {/* サイト全体で唯一の h1。見た目には出さないが検索エンジン・
+      スクリーンリーダー向けに、このページが何のサイトかを明示する。
+      下の #t-title はヒーローのスライドタイトル（クライアント名等）が
+      入れ替わる場所で、ページの見出しではないため h1 にしない。 */}
+  <h1 class="sr-only">AiruMix｜歌い手・VTuber向け 歌ってみたMix・レコーディングエンジニア</h1>
+
   <div class="hero-head">
     <p class="tag">Mixing / Recording Engineer</p>
     <p class="label">Tokyo, Japan</p>
@@ -62,7 +68,7 @@ const shortRole = (role: string) => role.split(" / ")[0];
 
     <div class="track" id="track">
       <div class="track-meta">
-        <h1 id="t-title">{first.title}</h1>
+        <p id="t-title">{first.title}</p>
         <p class="who" id="t-who">{first.artist}</p>
       </div>
       <p class="role" id="t-role">
@@ -228,7 +234,7 @@ const shortRole = (role: string) => role.split(" / ")[0];
      押し縮められてしまい、nowrap にしたタイトル/アーティスト名が
      箱からはみ出す（見た目上は role と重なって見える）事故になった。 */
 
-  .track h1 {
+  .track #t-title {
     font-family: var(--mincho);
     font-weight: 600;
     font-size: clamp(24px, 4.4vw, 58px);
