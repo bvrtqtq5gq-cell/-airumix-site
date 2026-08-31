@@ -13,3 +13,11 @@ export function ytid(url?: string): string {
 
 export const maxres = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 export const hqres = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/**
+ * ヒーロー用のレスポンシブ画像設定。.wrap の max-width(1440px) から
+ * gutter(左右) を引いた実寸に合わせている。900px 以下はビューポート幅
+ * いっぱい、それ以上は頭打ちの実寸（約1272px）を使う。
+ */
+export const HERO_SIZES = "(max-width: 900px) 100vw, 1272px";
+export const heroSrcset = (id: string) => `${hqres(id)} 480w, ${maxres(id)} 1280w`;

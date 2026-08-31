@@ -9,18 +9,23 @@ import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
 import Lightbox from "../components/Lightbox.astro";
 import { heroWorks } from "../data/works";
-import { ytid, maxres } from "../lib/youtube";
+import { ytid, maxres, heroSrcset, HERO_SIZES } from "../lib/youtube";
 
 // ヒーロー1枚目のサムネイルが実質の LCP 候補。<head> で先読みする。
+// img 側の srcset/sizes（Thumb.astro）と同じ候補・条件にしないと、
+// 先読みしたものと実際に選ばれるものが食い違って二重取得になる。
 const first = heroWorks[0];
 const firstId = ytid(first.youtubeUrl);
 const heroImage = firstId ? maxres(firstId) : first.tmpImage;
+const heroImageSrcset = firstId ? heroSrcset(firstId) : undefined;
 ---
 
 <BaseLayout
   title="AiruMix — Recording / Mix / Mastering"
   description="歌い手・VTuber を中心に、Mixing / Recording Engineer として活動しています。歌ってみた Mix、パラ Mix、レコーディングまで承ります。"
   preloadImage={heroImage}
+  preloadImageSrcset={heroImageSrcset}
+  preloadImageSizes={heroImageSrcset ? HERO_SIZES : undefined}
 >
   <Header />
 

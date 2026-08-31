@@ -30,7 +30,7 @@ const categories = roleCategories(work.role).join(" ");
           data-role={work.role}
           aria-label={`${work.title}を再生`}
         >
-          <Thumb videoId={id} alt="" />
+          <Thumb videoId={id} alt="" size="hq" />
         </button>
       ) : (
         <div class="card-hit">

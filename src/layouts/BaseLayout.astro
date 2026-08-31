@@ -11,9 +11,21 @@ type Props = {
    *  <head> で先読みし、HTMLパーサーが <img> に辿り着くのを待たずに
    *  取得を始める。表示される画像自体は変わらない。 */
   preloadImage?: string;
+  /** レスポンシブ画像を先読みする場合の srcset/sizes。指定した場合、
+   *  実際の <img> 側（Thumb.astro）と同じ候補・条件にしておかないと、
+   *  先読みしたものと実際に選ばれるものが食い違って二重取得になる。 */
+  preloadImageSrcset?: string;
+  preloadImageSizes?: string;
 };
 
-const { title, description, ogImage = "/ogp.png", preloadImage } = Astro.props;
+const {
+  title,
+  description,
+  ogImage = "/ogp.png",
+  preloadImage,
+  preloadImageSrcset,
+  preloadImageSizes,
+} = Astro.props;
 
 // og:image / og:url は絶対URLでないとクローラが解決できない
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -31,17 +43,39 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    {/* TODO: 本番では日本語サブセット化した woff2 をセルフホストし、この3行を外す */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {/* フォントCSS自体が232KBあり、同期読み込みだとそれが届くまで
+        最初の描画がブロックされる（display=swap はCSSが届いた後の
+        フォント切り替えにしか効かない）。media切り替えの定番手法で
+        非同期化し、レンダリングを止めないようにする。 */}
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      />
+    </noscript>
 
     {/* サムネイルは i.ytimg.com 直参照なので先に繋いでおく */}
     <link rel="preconnect" href="https://i.ytimg.com" />
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage}
+          imagesrcset={preloadImageSrcset}
+          imagesizes={preloadImageSizes}
+          fetchpriority="high"
+        />
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AiruMix" />

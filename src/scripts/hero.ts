@@ -33,12 +33,16 @@ function init({ stage, rail, track, hit }: Parts): void {
   let elapsed = 0;
   let fadeTimer: number | undefined;
 
-  /** 遅延させたスライドの src を、必要になった分だけ差し込む */
+  /** 遅延させたスライドの src/srcset を、必要になった分だけ差し込む */
   function hydrate(i: number): void {
     const img = slides[i]?.querySelector<HTMLImageElement>("img[data-src]");
     if (!img?.dataset.src) return;
     img.src = img.dataset.src;
     delete img.dataset.src;
+    if (img.dataset.srcset) {
+      img.srcset = img.dataset.srcset;
+      delete img.dataset.srcset;
+    }
   }
 
   function paintBars(p: number): void {

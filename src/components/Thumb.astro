@@ -1,5 +1,5 @@
 ---
-import { maxres, hqres } from "../lib/youtube";
+import { maxres, hqres, heroSrcset, HERO_SIZES } from "../lib/youtube";
 
 type Props = {
   /** 空文字なら fallbackImage を使う */
@@ -13,12 +13,24 @@ type Props = {
    */
   deferred?: boolean;
   eager?: boolean;
+  /**
+   * "max"（既定）はヒーロー用。表示が大きいので 1280x720 の
+   * maxresdefault を使う（無い動画向けに hqdefault へのフォールバックも
+   * 用意する）。"hq" は Works 一覧のカードのような小さい表示向け。
+   * 480x360 の hqdefault は全動画に存在するためフォールバック不要で、
+   * 転送量も大幅に減る。
+   */
+  size?: "max" | "hq";
 };
 
-const { videoId, fallbackImage, alt, deferred = false, eager = false } = Astro.props;
+const { videoId, fallbackImage, alt, deferred = false, eager = false, size = "max" } = Astro.props;
 
-const src = videoId ? maxres(videoId) : (fallbackImage ?? "");
-const fb = videoId ? hqres(videoId) : undefined;
+const src = videoId ? (size === "hq" ? hqres(videoId) : maxres(videoId)) : (fallbackImage ?? "");
+const fb = videoId && size === "max" ? hqres(videoId) : undefined;
+
+// ヒーロー（size="max"）だけ、狭い画面には小さい方（hqdefault）を
+// 選ばせるための srcset/sizes を用意する。
+const srcset = videoId && size === "max" ? heroSrcset(videoId) : undefined;
 
 // src 無しの <img> は不正なので、通信の発生しない 1x1 を置いておく
 const BLANK =
@@ -28,6 +40,9 @@ const BLANK =
 <img
   src={deferred ? BLANK : src}
   data-src={deferred ? src : undefined}
+  srcset={deferred ? undefined : srcset}
+  data-srcset={deferred ? srcset : undefined}
+  sizes={srcset ? HERO_SIZES : undefined}
   data-fb={fb}
   alt={alt}
   loading={eager ? "eager" : "lazy"}
