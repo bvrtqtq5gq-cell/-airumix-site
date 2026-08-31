@@ -7,10 +7,6 @@ import DocLayout from "../layouts/DocLayout.astro";
   heading="ご依頼・ご相談フォーム"
   description="AiruMix への歌ってみた Mix・パラ Mix・レコーディングのご依頼はこちらから。"
 >
-  <p class="lede-line">
-    音源がなくても構いません。企画の段階からご相談いただけます。
-  </p>
-
   <form id="request-form" class="form">
     {/* ハニーポット。人間には見えない・触れない欄。ボットが機械的に
         全項目を埋めて送ってきたときだけここが埋まる。 */}
@@ -71,14 +67,6 @@ import DocLayout from "../layouts/DocLayout.astro";
 </DocLayout>
 
 <style>
-  .lede-line {
-    font-family: var(--mincho);
-    font-size: 14.5px;
-    line-height: 1.95;
-    color: #3a3a42;
-    margin: 0 0 clamp(40px, 6vw, 64px);
-  }
-
   .form {
     display: flex;
     flex-direction: column;
