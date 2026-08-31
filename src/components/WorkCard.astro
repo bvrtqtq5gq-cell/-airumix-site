@@ -6,9 +6,12 @@ import type { Work } from "../data/types";
 
 type Props = {
   work: Work;
+  /** ページ内で最初に表示されるカードなど、LCP候補になるものだけ true。
+   *  遅延読み込みを外し、優先度を上げる。 */
+  eager?: boolean;
 };
 
-const { work } = Astro.props;
+const { work, eager = false } = Astro.props;
 const id = ytid(work.youtubeUrl);
 // 絞り込み用。Rec / Mix / Mastering の作品は "Mix Rec" のように
 // 複数入るので、空白区切りで持たせて includes() で判定する。
@@ -30,11 +33,11 @@ const categories = roleCategories(work.role).join(" ");
           data-role={work.role}
           aria-label={`${work.title}を再生`}
         >
-          <Thumb videoId={id} alt="" size="hq" />
+          <Thumb videoId={id} alt="" size="hq" eager={eager} />
         </button>
       ) : (
         <div class="card-hit">
-          <Thumb videoId="" fallbackImage={work.tmpImage} alt={work.title} />
+          <Thumb videoId="" fallbackImage={work.tmpImage} alt={work.title} eager={eager} />
         </div>
       )
     }

@@ -24,7 +24,7 @@ import { works } from "../data/works";
       <WorksFilter />
 
       <div class="grid" id="works-grid">
-        {works.map((work) => <WorkCard work={work} />)}
+        {works.map((work, i) => <WorkCard work={work} eager={i === 0} />)}
       </div>
 
       <div class="outro">
