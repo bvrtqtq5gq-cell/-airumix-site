@@ -15,6 +15,12 @@ const SWIPE_LOCK = 10; // px。ここを超えたら方向を確定する
 const SWIPE_TRIGGER = 40; // px。ここを超えたら実際にセクションを送る
 const SWIPE_MAX_HOLD = 300; // ms。これより長く置いてからの動きはスワイプ扱いにしない
 
+/** 選択済みのテキストがあるか（選択ハンドルの操作中はこれが真になる） */
+function sectionHasTextSelection(): boolean {
+  const sel = window.getSelection();
+  return !!sel && sel.toString().length > 0;
+}
+
 const navEl = document.getElementById("nav");
 const hero = document.getElementById("hero");
 const stageEl = document.getElementById("stage");
@@ -40,7 +46,9 @@ if (navEl instanceof HTMLElement && hero instanceof HTMLElement) {
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         startTime = e.timeStamp;
-        axis = null;
+        // 既に選択済みのテキストがある＝選択ハンドルをつかんだ可能性が
+        // 高いので、この指の動きは最初からスワイプ扱いにしない。
+        axis = sectionHasTextSelection() ? "y" : null;
       },
       { passive: true },
     );
@@ -56,7 +64,8 @@ if (navEl instanceof HTMLElement && hero instanceof HTMLElement) {
           // 動き出すまでに長く置かれていたら、長押し（テキスト選択など）と
           // みなしてスワイプ扱いにしない。"y" 扱いにすれば以降 preventDefault
           // されず、ブラウザ標準の挙動（選択・スクロール）に任せられる。
-          axis = e.timeStamp - startTime > SWIPE_MAX_HOLD ? "y" : Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          const heldTooLong = e.timeStamp - startTime > SWIPE_MAX_HOLD;
+          axis = heldTooLong || sectionHasTextSelection() ? "y" : Math.abs(dx) > Math.abs(dy) ? "x" : "y";
         }
         // 横方向と確定した時だけ止める。縦は最後まで標準スクロールのまま。
         if (axis === "x") e.preventDefault();
@@ -65,7 +74,7 @@ if (navEl instanceof HTMLElement && hero instanceof HTMLElement) {
     );
 
     document.addEventListener("touchend", (e) => {
-      if (axis !== "x" || stageEl?.contains(e.target as Node)) return;
+      if (axis !== "x" || stageEl?.contains(e.target as Node) || sectionHasTextSelection()) return;
       const dx = e.changedTouches[0].clientX - startX;
       axis = null;
       if (Math.abs(dx) < SWIPE_TRIGGER) return;
