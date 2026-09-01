@@ -47,6 +47,29 @@ html {
   scroll-behavior: smooth;
   /* 固定ヘッダーに見出しが隠れないための余白 */
   scroll-padding-top: var(--scroll-pad);
+
+  /* ブラウザ既定の目立つスクロールバーを、サイトの配色に馴染む
+     控えめな見た目にする（Firefox 等） */
+  scrollbar-color: var(--ash) var(--paper);
+  scrollbar-width: thin;
+}
+
+/* Chrome / Safari 等、::-webkit-scrollbar 系のみに反応するブラウザ向け */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ash);
 }
 
 body {
