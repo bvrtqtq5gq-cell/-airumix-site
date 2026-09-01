@@ -1,15 +1,12 @@
 /**
- * ヒーロー（#stage）以外の場所で縦方向にすばやくスワイプ（フリック）すると、
- * Works / Credits / Price / ご依頼のセクション境界まで飛ぶ。
- *
- * 通常のゆっくりしたスクロール（読んでいる最中）は一切妨げない —— touchmove
- * を横取りしてpreventDefaultすることは無いので、ブラウザの標準スクロールは
- * そのまま動く。ここでは touchend の時点で「短時間で大きく動いたか」だけを
- * 見て、フリックと判定できたときだけ次/前のセクションへ寄せる。
+ * ヒーロー（#stage）以外の場所での横スワイプで、Works / Credits / Price /
+ * ご依頼のセクション境界まで飛ぶ。縦のスクロールは一切妨げない —— hero.ts と
+ * 同じ考え方で、指の動きが横方向だとはっきりしてから初めて preventDefault
+ * する（縦方向と判定されたら何もせず、ブラウザの標準スクロールに任せる）。
  */
 
-const MIN_DISTANCE = 50; // px。これ未満は無視
-const MIN_VELOCITY = 0.4; // px/ms。ゆっくりの読みスクロールとフリックを区別する
+const SWIPE_LOCK = 10; // px。ここを超えたら方向を確定する
+const SWIPE_TRIGGER = 40; // px。ここを超えたら実際にセクションを送る
 
 const navEl = document.getElementById("nav");
 const hero = document.getElementById("hero");
@@ -26,7 +23,7 @@ if (navEl instanceof HTMLElement && hero instanceof HTMLElement) {
   if (stops.length > 1) {
     let startX = 0;
     let startY = 0;
-    let startTime = 0;
+    let axis: "x" | "y" | null = null;
 
     document.addEventListener(
       "touchstart",
@@ -34,36 +31,42 @@ if (navEl instanceof HTMLElement && hero instanceof HTMLElement) {
         if (e.touches.length !== 1 || stageEl?.contains(e.target as Node)) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
-        startTime = e.timeStamp;
+        axis = null;
       },
       { passive: true },
     );
 
     document.addEventListener(
-      "touchend",
+      "touchmove",
       (e) => {
-        if (stageEl?.contains(e.target as Node)) return;
-
-        const touch = e.changedTouches[0];
-        const dx = touch.clientX - startX;
-        const dy = touch.clientY - startY;
-        const dt = e.timeStamp - startTime;
-
-        if (Math.abs(dy) <= Math.abs(dx)) return; // 横方向の動きの方が大きい
-        if (Math.abs(dy) < MIN_DISTANCE || dt <= 0) return;
-        if (Math.abs(dy) / dt < MIN_VELOCITY) return; // ゆっくりの通常スクロール
-
-        // 判定線は nav-indicator.ts と同じ「画面の35%ライン」に揃える。
-        const line = innerHeight * 0.35;
-        let idx = 0;
-        stops.forEach((el, i) => {
-          if (el.getBoundingClientRect().top <= line) idx = i;
-        });
-
-        const target = dy < 0 ? stops[Math.min(idx + 1, stops.length - 1)] : stops[Math.max(idx - 1, 0)];
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (e.touches.length !== 1 || stageEl?.contains(e.target as Node)) return;
+        if (axis === null) {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) < SWIPE_LOCK && Math.abs(dy) < SWIPE_LOCK) return;
+          axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        }
+        // 横方向と確定した時だけ止める。縦は最後まで標準スクロールのまま。
+        if (axis === "x") e.preventDefault();
       },
-      { passive: true },
+      { passive: false },
     );
+
+    document.addEventListener("touchend", (e) => {
+      if (axis !== "x" || stageEl?.contains(e.target as Node)) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      axis = null;
+      if (Math.abs(dx) < SWIPE_TRIGGER) return;
+
+      // 現在地の判定は nav-indicator.ts と同じ「画面の35%ライン」に揃える。
+      const line = innerHeight * 0.35;
+      let idx = 0;
+      stops.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= line) idx = i;
+      });
+
+      const target = dx < 0 ? stops[Math.min(idx + 1, stops.length - 1)] : stops[Math.max(idx - 1, 0)];
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 }
