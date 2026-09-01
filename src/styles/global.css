@@ -239,3 +239,31 @@ button {
   transform: none;
 }
 
+/* ---------- 印刷 ---------- */
+
+@media print {
+  /* スクロールで初めて表示される演出は、印刷時にスクロール量に関わらず
+     全部見せる（そうしないと、まだ見ていない下の方が空白のまま印刷される）。 */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* 固定ヘッダー分の余白（--header-h を参照する各ページの padding-top）も
+     ここで一括して詰める。個別のセレクタを直さずに済む。 */
+  :root {
+    --header-h: 0px;
+  }
+
+  header.masthead,
+  footer,
+  #hero,
+  #cur,
+  #curdot,
+  #nav-ind,
+  #filter,
+  #lb {
+    display: none !important;
+  }
+}
+
