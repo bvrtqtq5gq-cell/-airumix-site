@@ -265,30 +265,48 @@ button {
     display: none !important;
   }
 
-  /* #stage は「aspect-ratio で高さを決めた親の中に、position:absolute の
-     img を敷き詰める」形になっているが、実際の印刷エンジンではこの
-     組み合わせのサイズ計算が崩れ、画像だけ見えなくなることがある
-     （画面表示と同じCSSを通常表示に当てて試しても再現しないため、
-     print 特有のレイアウト計算の問題とみられる）。
-     印刷時だけ、絶対配置に頼らない普通のブロック要素として組み直す。 */
+  /* #stage は「aspect-ratio で高さを決めた親の中に、position:absolute で
+     敷き詰めた img・オーバーレイ」という組み方だが、印刷時はこの
+     overflow:hidden + absolute 配置の組み合わせ自体が信頼できない
+     （明示的な高さを指定してもなお中身が見えなくなることを確認済み）。
+     見た目（画像に文字が重なる）より確実に表示されることを優先し、
+     印刷時は絶対配置・overflow:hidden を完全にやめて、画像→タイトルの
+     順に普通に積み重ねるだけの構成にする。 */
   #stage {
-    aspect-ratio: auto;
-    height: 320px;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: static !important;
   }
 
   #stage .slide {
-    position: static;
+    position: static !important;
   }
 
   #stage .slide:not(.on) {
-    display: none;
+    display: none !important;
   }
 
   #stage .slide.on img {
-    display: block;
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  #stage .veil {
+    display: none !important;
+  }
+
+  #stage .track {
+    position: static !important;
+    color: var(--ink) !important;
+    padding: 12px 0 !important;
+  }
+
+  #stage .track .who {
+    opacity: 1 !important;
   }
 }
 
