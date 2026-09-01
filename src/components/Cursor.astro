@@ -11,7 +11,7 @@
  */
 ---
 
-<div class="cursor" id="cur" aria-hidden="true"><span>Play</span></div>
+<div class="cursor" id="cur" aria-hidden="true"></div>
 <div class="cursor-dot" id="curdot" aria-hidden="true"></div>
 
 <script>
@@ -35,26 +35,12 @@
     width: 36px;
     height: 36px;
     border: 1px solid var(--ink);
-    display: grid;
-    place-items: center;
     transition:
       width 0.42s var(--ease),
       height 0.42s var(--ease),
       background-color 0.42s var(--ease),
       border-color 0.3s,
       opacity 0.3s;
-  }
-
-  .cursor span {
-    font-family: var(--mincho);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink);
-    opacity: 0;
-    transition:
-      opacity 0.26s,
-      color 0.3s;
   }
 
   .cursor-dot {
@@ -76,9 +62,6 @@
   .cursor.dark {
     border-color: #fff;
   }
-  .cursor.dark span {
-    color: #fff;
-  }
   .cursor-dot.dark {
     background: #fff;
   }
@@ -95,9 +78,6 @@
   }
   .cursor.play.light {
     background: rgba(0, 0, 0, 0.05);
-  }
-  .cursor.play span {
-    opacity: 1;
   }
   .cursor.play + .cursor-dot {
     opacity: 0;
