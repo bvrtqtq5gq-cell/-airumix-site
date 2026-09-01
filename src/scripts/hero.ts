@@ -148,6 +148,52 @@ function init({ stage, rail, track, hit }: Parts): void {
     stage.appendChild(frame);
   });
 
+  /* スマホでのスワイプによる手動切替。指の動きが横方向だとはっきりして
+     から初めて縦スクロールを止める（先に止めてしまうと、縦スクロール
+     したかっただけの操作までここで奪ってしまう）。 */
+  const SWIPE_LOCK = 10; // px。ここを超えたら方向を確定する
+  const SWIPE_TRIGGER = 40; // px。ここを超えたら実際にスライドを送る
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchAxis: "x" | "y" | null = null;
+
+  stage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (stage.classList.contains("playing") || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchAxis = null;
+    },
+    { passive: true },
+  );
+
+  stage.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      if (touchAxis === null) {
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (Math.abs(dx) < SWIPE_LOCK && Math.abs(dy) < SWIPE_LOCK) return;
+        touchAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      }
+      // 横方向と確定した後だけページのスクロールを止める。同時に、続けて
+      // 発火する合成 click（再生ボタン）もこれで抑えられる。
+      if (touchAxis === "x") e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  stage.addEventListener("touchend", (e) => {
+    if (touchAxis !== "x") return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchAxis = null;
+    if (Math.abs(dx) < SWIPE_TRIGGER) return;
+    show(dx < 0 ? (cur + 1) % total : (cur - 1 + total) % total);
+  });
+
   show(0);
   requestAnimationFrame(tick);
 }
