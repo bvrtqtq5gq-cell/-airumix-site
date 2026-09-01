@@ -265,13 +265,30 @@ button {
     display: none !important;
   }
 
-  /* #stage は aspect-ratio だけで高さを決めているが、印刷のページ
-     レイアウトでは aspect-ratio 由来の高さが反映されないことがある
-     （その場合、中の絶対配置の img も高さ0の親に収まって見えなくなる）。
-     印刷時だけ明示的な高さに固定して確実に表示させる。 */
+  /* #stage は「aspect-ratio で高さを決めた親の中に、position:absolute の
+     img を敷き詰める」形になっているが、実際の印刷エンジンではこの
+     組み合わせのサイズ計算が崩れ、画像だけ見えなくなることがある
+     （画面表示と同じCSSを通常表示に当てて試しても再現しないため、
+     print 特有のレイアウト計算の問題とみられる）。
+     印刷時だけ、絶対配置に頼らない普通のブロック要素として組み直す。 */
   #stage {
     aspect-ratio: auto;
     height: 320px;
+  }
+
+  #stage .slide {
+    position: static;
+  }
+
+  #stage .slide:not(.on) {
+    display: none;
+  }
+
+  #stage .slide.on img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
   }
 }
 
