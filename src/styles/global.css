@@ -257,13 +257,21 @@ button {
 
   header.masthead,
   footer,
-  #hero,
   #cur,
   #curdot,
   #nav-ind,
   #filter,
   #lb {
     display: none !important;
+  }
+
+  /* #stage は aspect-ratio だけで高さを決めているが、印刷のページ
+     レイアウトでは aspect-ratio 由来の高さが反映されないことがある
+     （その場合、中の絶対配置の img も高さ0の親に収まって見えなくなる）。
+     印刷時だけ明示的な高さに固定して確実に表示させる。 */
+  #stage {
+    aspect-ratio: auto;
+    height: 320px;
   }
 }
 
