@@ -76,6 +76,10 @@ const categories = roleCategories(work.role).join(" ");
     height: 100%;
     object-fit: cover;
     transition: transform 1.1s var(--ease);
+    /* ホバー終わりに画像が一瞬ズレて見える対策。常時 GPU 合成レイヤーに
+       乗せておくことで、transform が止まった瞬間にレイヤーの昇格/降格が
+       起きて描画がわずかにズレる（ガクッと見える）のを防ぐ。 */
+    will-change: transform;
   }
 
   .card-media:hover .card-hit :global(img) {
