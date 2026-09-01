@@ -148,6 +148,14 @@ function init({ stage, rail, track, hit }: Parts): void {
     stage.appendChild(frame);
   });
 
+  /* 矢印キーでの手動送り。ページ内にテキスト入力欄は無いが、念のため
+     フォーム部品にフォーカスがある間だけは横取りしない。 */
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (document.activeElement?.closest("input, textarea, select, [contenteditable]")) return;
+    show(e.key === "ArrowLeft" ? (cur - 1 + total) % total : (cur + 1) % total);
+  });
+
   /* スマホでのスワイプによる手動切替。指の動きが横方向だとはっきりして
      から初めて縦スクロールを止める（先に止めてしまうと、縦スクロール
      したかっただけの操作までここで奪ってしまう）。 */
