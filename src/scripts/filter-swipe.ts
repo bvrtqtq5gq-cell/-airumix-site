@@ -3,10 +3,15 @@
  * 順番に切り替える。section-swipe.ts / hero.ts と同じ考え方で、指の動きが
  * 横方向だとはっきりしてから初めて preventDefault し、縦のスクロールは
  * 一切妨げない。
+ *
+ * 文字の長押しコピー（テキスト選択）との衝突を避けるため、指を置いてから
+ * FILTER_SWIPE_MAX_HOLD より長く経ってから動き出した場合はスワイプ扱い
+ * にしない（section-swipe.ts と同じ理由）。
  */
 
 const FILTER_SWIPE_LOCK = 10; // px。ここを超えたら方向を確定する
 const FILTER_SWIPE_TRIGGER = 40; // px。ここを超えたら実際にタブを切り替える
+const FILTER_SWIPE_MAX_HOLD = 300; // ms。これより長く置いてからの動きはスワイプ扱いにしない
 
 const filterEl = document.getElementById("filter");
 
@@ -16,6 +21,7 @@ if (filterEl instanceof HTMLElement) {
   if (buttons.length > 1) {
     let startX = 0;
     let startY = 0;
+    let startTime = 0;
     let axis: "x" | "y" | null = null;
 
     document.addEventListener(
@@ -24,6 +30,7 @@ if (filterEl instanceof HTMLElement) {
         if (e.touches.length !== 1) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
+        startTime = e.timeStamp;
         axis = null;
       },
       { passive: true },
@@ -37,7 +44,12 @@ if (filterEl instanceof HTMLElement) {
           const dx = e.touches[0].clientX - startX;
           const dy = e.touches[0].clientY - startY;
           if (Math.abs(dx) < FILTER_SWIPE_LOCK && Math.abs(dy) < FILTER_SWIPE_LOCK) return;
-          axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          axis =
+            e.timeStamp - startTime > FILTER_SWIPE_MAX_HOLD
+              ? "y"
+              : Math.abs(dx) > Math.abs(dy)
+                ? "x"
+                : "y";
         }
         // 横方向と確定した時だけ止める。縦は最後まで標準スクロールのまま。
         if (axis === "x") e.preventDefault();
