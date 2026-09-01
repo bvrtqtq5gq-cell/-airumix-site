@@ -71,6 +71,12 @@ if (form instanceof HTMLFormElement) {
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const status = document.getElementById("form-status");
 
+  // ビルド時点ではなく、開いた瞬間の「今日」を基準にしたいのでクライアント側で設定する。
+  const deadline = form.elements.namedItem("deadline");
+  if (deadline instanceof HTMLInputElement) {
+    deadline.min = new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD
+  }
+
   loadDraft(form);
   form.addEventListener("input", () => saveDraft(form));
 
