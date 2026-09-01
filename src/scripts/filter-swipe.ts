@@ -1,0 +1,60 @@
+/**
+ * /works/ ページ限定。横スワイプで絞り込みタブ（すべて/Mix/Rec/Live）を
+ * 順番に切り替える。section-swipe.ts / hero.ts と同じ考え方で、指の動きが
+ * 横方向だとはっきりしてから初めて preventDefault し、縦のスクロールは
+ * 一切妨げない。
+ */
+
+const FILTER_SWIPE_LOCK = 10; // px。ここを超えたら方向を確定する
+const FILTER_SWIPE_TRIGGER = 40; // px。ここを超えたら実際にタブを切り替える
+
+const filterEl = document.getElementById("filter");
+
+if (filterEl instanceof HTMLElement) {
+  const buttons = [...filterEl.querySelectorAll<HTMLButtonElement>("button")];
+
+  if (buttons.length > 1) {
+    let startX = 0;
+    let startY = 0;
+    let axis: "x" | "y" | null = null;
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        axis = null;
+      },
+      { passive: true },
+    );
+
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        if (axis === null) {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) < FILTER_SWIPE_LOCK && Math.abs(dy) < FILTER_SWIPE_LOCK) return;
+          axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        }
+        // 横方向と確定した時だけ止める。縦は最後まで標準スクロールのまま。
+        if (axis === "x") e.preventDefault();
+      },
+      { passive: false },
+    );
+
+    document.addEventListener("touchend", (e) => {
+      if (axis !== "x") return;
+      const dx = e.changedTouches[0].clientX - startX;
+      axis = null;
+      if (Math.abs(dx) < FILTER_SWIPE_TRIGGER) return;
+
+      const cur = buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+      const total = buttons.length;
+      const next = dx < 0 ? (cur + 1) % total : (cur - 1 + total) % total;
+      buttons[next].click();
+    });
+  }
+}
