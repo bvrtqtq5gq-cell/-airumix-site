@@ -297,8 +297,11 @@ button {
     object-fit: contain !important;
   }
 
-  /* 背景は元の linear-gradient のまま、位置と高さだけ差し替える
-     （画像下側だけを暗くして白文字を読みやすくする役目は変わらない）。
+  /* veil は画像と同じグリッドセルいっぱい（高さ100%）に敷く。
+     グラデーション自体（0%は透明、50%まで透明、100%で暗い）は
+     画面表示と同じ定義のまま、要素の高さだけ画像全体に揃えることで、
+     画面表示と同じ濃淡バランスになる（高さを縮めると、同じグラデーション
+     でも暗くなる範囲の比率が変わってしまうため縮めない）。
      Chrome は既定で背景画像・背景色を印刷しない（インク節約のため）。
      このグラデーションは白文字の可読性に必須なので、
      print-color-adjust: exact で強制的に印刷させる。 */
@@ -306,9 +309,8 @@ button {
     display: block !important;
     position: static !important;
     grid-area: 1 / 1 !important;
-    align-self: end !important;
     width: 100% !important;
-    height: 45% !important;
+    height: 100% !important;
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
   }
@@ -317,7 +319,7 @@ button {
     position: static !important;
     grid-area: 1 / 1 !important;
     align-self: end !important;
-    padding: 16px !important;
+    padding: clamp(18px, 3vw, 40px) !important;
   }
 }
 
