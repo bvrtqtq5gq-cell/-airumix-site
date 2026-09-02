@@ -269,18 +269,20 @@ button {
      敷き詰めた img・オーバーレイ」という組み方だが、印刷時はこの
      overflow:hidden + absolute 配置の組み合わせ自体が信頼できない
      （明示的な高さを指定してもなお中身が見えなくなることを確認済み）。
-     見た目（画像に文字が重なる）より確実に表示されることを優先し、
-     印刷時は絶対配置・overflow:hidden を完全にやめて、画像→タイトルの
-     順に普通に積み重ねるだけの構成にする。 */
+     overflow:hidden・absolute配置を使わずに「画像にタイトルを重ねる」を
+     実現するため、CSS Grid の重ね書き（同じグリッドセルに複数要素を
+     置くと、DOM順で後のものが上に乗る）に組み替える。 */
   #stage {
     aspect-ratio: auto !important;
     height: auto !important;
     overflow: visible !important;
     position: static !important;
+    display: grid !important;
   }
 
   #stage .slide {
     position: static !important;
+    grid-area: 1 / 1 !important;
   }
 
   #stage .slide:not(.on) {
@@ -295,18 +297,22 @@ button {
     object-fit: contain !important;
   }
 
+  /* 背景は元の linear-gradient のまま、位置と高さだけ差し替える
+     （画像下側だけを暗くして白文字を読みやすくする役目は変わらない）。 */
   #stage .veil {
-    display: none !important;
+    display: block !important;
+    position: static !important;
+    grid-area: 1 / 1 !important;
+    align-self: end !important;
+    width: 100% !important;
+    height: 45% !important;
   }
 
   #stage .track {
     position: static !important;
-    color: var(--ink) !important;
-    padding: 12px 0 !important;
-  }
-
-  #stage .track .who {
-    opacity: 1 !important;
+    grid-area: 1 / 1 !important;
+    align-self: end !important;
+    padding: 16px !important;
   }
 }
 
