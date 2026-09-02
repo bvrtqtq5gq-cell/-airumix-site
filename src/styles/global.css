@@ -298,7 +298,10 @@ button {
   }
 
   /* 背景は元の linear-gradient のまま、位置と高さだけ差し替える
-     （画像下側だけを暗くして白文字を読みやすくする役目は変わらない）。 */
+     （画像下側だけを暗くして白文字を読みやすくする役目は変わらない）。
+     Chrome は既定で背景画像・背景色を印刷しない（インク節約のため）。
+     このグラデーションは白文字の可読性に必須なので、
+     print-color-adjust: exact で強制的に印刷させる。 */
   #stage .veil {
     display: block !important;
     position: static !important;
@@ -306,6 +309,8 @@ button {
     align-self: end !important;
     width: 100% !important;
     height: 45% !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
   }
 
   #stage .track {
