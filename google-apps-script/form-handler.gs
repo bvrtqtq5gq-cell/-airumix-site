@@ -51,7 +51,11 @@ function doPost(e) {
     p["source"] || "",
     p["message"] || "",
   ];
-  sheet.appendRow(row);
+  // 入力が数式として実行されないよう、= + - @ などで始まる文字列は
+  // 先頭に ' を付けて文字として書き込む（シート上では ' は表示されない）。
+  sheet.appendRow(
+    row.map((v) => (typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? "'" + v : v)),
+  );
 
   const body = HEADERS.slice(1)
     .map((label, i) => `${label}：${row[i + 1] || "（空欄）"}`)

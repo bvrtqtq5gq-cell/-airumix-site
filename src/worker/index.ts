@@ -17,8 +17,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // www は正規URL（canonical, airumix.com）へ301で寄せる。
-    if (url.hostname === "www.airumix.com") {
+    // www と平文の http は正規URL（https://airumix.com）へ301で寄せる。
+    // ローカル開発（localhost）は http のまま使えるよう、本番ホストに限る。
+    const isWww = url.hostname === "www.airumix.com";
+    if (isWww || (url.hostname === "airumix.com" && url.protocol === "http:")) {
+      url.protocol = "https:";
       url.hostname = "airumix.com";
       return Response.redirect(url.href, 301);
     }
