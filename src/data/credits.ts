@@ -32,6 +32,7 @@ export const credits: CreditGroup[] = [
     group: "ゆにふぃ！",
     members: ["百地波瑠", "風魔小宵", "明智光月", "猿飛佐奈", "伊達つかさ", "織田詩信"],
   },
+  { group: "はいはぴ!!", members: ["紅千歌"] },
   {
     group: "その他",
     members: ["NEKOZUME", "ハヤシケイ", "ユプシロン", "柘榴", "柊 優花", "おちびちゃん", "江戸レナ"],

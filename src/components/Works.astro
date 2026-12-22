@@ -2,8 +2,20 @@
 import WorkCard from "./WorkCard.astro";
 import { works } from "../data/works";
 
-const TOP_COUNT = 6;
-const top = works.slice(0, TOP_COUNT);
+// トップに出す作品。この順で表示する（/works の並びとは独立）。
+const TOP_TITLES = [
+  "hololive Dreams",
+  "あやかき 2周年ライブ",
+  "ディスコティックナイト",
+  "ねぇねぇ、君はどっちにするの？",
+  "水無世燐央 ラストライブ",
+  "サムライハート",
+];
+const top = TOP_TITLES.map((title) => {
+  const work = works.find((w) => w.title === title);
+  if (!work) throw new Error(`Works.astro: "${title}" が works.ts にありません。`);
+  return work;
+});
 ---
 
 <section class="wrap block" id="works">

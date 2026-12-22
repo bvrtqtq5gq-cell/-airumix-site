@@ -8,12 +8,14 @@ export type Work = {
   title: string;
   artist: string;
   role: Role;
-  /** トップのヒーロースライドショーに出す */
-  hero?: boolean;
   /** watch?v= / youtu.be/ / /shorts/ いずれの形式でも可 */
   youtubeUrl?: string;
   /** youtubeUrl が入ったら削除する暫定サムネイル */
   tmpImage?: string;
+  /** 動画の代わりに、クリックで担当曲の一覧を出す（tmpImage と併用） */
+  tracks?: { title: string; artist: string }[];
+  /** 担当曲の一覧を開いたときに出す権利表記 */
+  copyright?: string;
 };
 
 export type CreditGroup = {

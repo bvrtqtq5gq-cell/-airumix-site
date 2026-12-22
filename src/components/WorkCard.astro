@@ -19,7 +19,7 @@ const categories = roleCategories(work.role).join(" ");
 ---
 
 <article data-reveal data-roles={categories}>
-  <div class="card-media" data-cursor-dark data-cursor={id ? "play" : undefined}>
+  <div class="card-media" data-cursor-dark data-cursor={id || work.tracks ? "play" : undefined}>
     {
       /* 再生できるものだけがボタン。サムネはボタンが名前を持つので alt=""。
          再生できないものはボタンにしないため、alt が唯一の情報になる。 */
@@ -34,6 +34,20 @@ const categories = roleCategories(work.role).join(" ");
           aria-label={`${work.title}を再生`}
         >
           <Thumb videoId={id} alt="" size="hq" eager={eager} />
+        </button>
+      ) : work.tracks ? (
+        <button
+          class="card-hit"
+          type="button"
+          data-tracks={JSON.stringify(work.tracks)}
+          data-image={work.tmpImage}
+          data-copyright={work.copyright}
+          data-title={work.title}
+          data-artist={work.artist}
+          data-role={work.role}
+          aria-label={`${work.title}の担当曲を表示`}
+        >
+          <Thumb videoId="" fallbackImage={work.tmpImage} alt="" eager={eager} />
         </button>
       ) : (
         <div class="card-hit">

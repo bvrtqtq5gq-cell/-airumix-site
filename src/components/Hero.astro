@@ -29,7 +29,7 @@ const shortRole = (role: string) => role.split(" / ")[0];
     class="stage intro"
     id="stage"
     data-cursor-dark
-    data-cursor={firstId ? "play" : undefined}
+    data-cursor={firstId || first.tracks ? "play" : undefined}
     data-yt={firstId}
   >
     {
@@ -41,6 +41,9 @@ const shortRole = (role: string) => role.split(" / ")[0];
           data-role={w.role}
           data-role-short={shortRole(w.role)}
           data-video-id={ytid(w.youtubeUrl)}
+          data-tracks={w.tracks && JSON.stringify(w.tracks)}
+          data-image={w.tracks && w.tmpImage}
+          data-copyright={w.copyright}
         >
           <Thumb
             videoId={ytid(w.youtubeUrl)}
@@ -62,8 +65,8 @@ const shortRole = (role: string) => role.split(" / ")[0];
       class="stage-hit"
       id="stage-hit"
       type="button"
-      aria-label={`${first.title}を再生`}
-      disabled={!firstId}
+      aria-label={first.tracks ? `${first.title}の担当曲を表示` : `${first.title}を再生`}
+      disabled={!firstId && !first.tracks}
     ></button>
 
     <div class="track" id="track">

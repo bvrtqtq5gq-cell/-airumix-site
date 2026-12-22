@@ -35,7 +35,10 @@
     <div class="price-col">
       <h3>Recording</h3>
       <div class="line"><span>1時間</span><b>5,000<i>円</i></b></div>
-      <p class="note">別途スタジオ料金がかかります。</p>
+      <p class="note">別途スタジオ代がかかります。</p>
+      <h3 class="sub">配信音響設定</h3>
+      <div class="line"><span>1件</span><b>40,000<i>円</i></b></div>
+      <p class="note">別途機材、プラグイン代がかかります。</p>
     </div>
   </div>
 
@@ -73,6 +76,13 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     margin: 0 0 22px;
+  }
+
+  /* 同じ列に積む2つ目のプラン。列の上端と同じ罫線で区切る */
+  .price-col h3.sub {
+    border-top: 1px solid var(--ink);
+    padding-top: 24px;
+    margin-top: 52px;
   }
 
   .line {

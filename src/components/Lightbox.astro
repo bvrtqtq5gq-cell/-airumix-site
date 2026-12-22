@@ -92,6 +92,60 @@
     border: 0;
   }
 
+  /* 曲一覧の表示。中身はスクリプトが差し込むので :global() で指定する。 */
+  .lb-stage.is-tracks {
+    display: grid;
+    align-items: center;
+  }
+
+  /* 狭い画面では 4曲が 16:9 に収まらないので、中身の高さに合わせる */
+  @media (max-width: 760px) {
+    .lb-stage.is-tracks {
+      aspect-ratio: auto;
+    }
+  }
+
+  .lb-stage :global(.lb-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+  }
+
+  .lb-stage :global(.lb-tracks) {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 24px clamp(20px, 6vw, 80px);
+    text-align: center;
+    color: #fff;
+  }
+
+  .lb-stage :global(.lb-tracks li) {
+    padding: clamp(10px, 2vw, 22px) 0;
+  }
+
+  .lb-stage :global(.lb-tracks li + li) {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .lb-stage :global(.lb-tracks strong) {
+    display: block;
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: clamp(16px, 2.4vw, 28px);
+    letter-spacing: 0.06em;
+  }
+
+  .lb-stage :global(.lb-tracks span) {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
   .lb-meta {
     display: flex;
     justify-content: space-between;

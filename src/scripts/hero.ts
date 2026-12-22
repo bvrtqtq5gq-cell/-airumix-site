@@ -93,9 +93,16 @@ function init({ stage, rail, track, hit }: Parts): void {
     }, FADE);
 
     stage.dataset.yt = id;
-    hit.disabled = !id;
-    hit.setAttribute("aria-label", `${title}を再生`);
-    if (id) stage.setAttribute("data-cursor", "play");
+    // 曲一覧を持つスライドは、ボタンに中身を載せて lightbox.ts に開かせる
+    const { tracks } = slide.dataset;
+    for (const key of ["tracks", "image", "title", "role", "copyright"]) {
+      const value = tracks ? slide.dataset[key] : undefined;
+      if (value) hit.dataset[key] = value;
+      else delete hit.dataset[key];
+    }
+    hit.disabled = !id && !tracks;
+    hit.setAttribute("aria-label", tracks ? `${title}の担当曲を表示` : `${title}を再生`);
+    if (id || tracks) stage.setAttribute("data-cursor", "play");
     else stage.removeAttribute("data-cursor");
   }
 
